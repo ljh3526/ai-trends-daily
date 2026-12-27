@@ -5,7 +5,7 @@
     "hf": {"headline": ["노트북", "맞춤", "압축 모델"], "why": "큰 모델을 몇 GB로 줄여 개인 컴퓨터에서 돌리려는 시도가 이어진다."}
   },
   "picks": [
-    {"kind": "try", "ref": "repo:opendatalab/MinerU", "name": "MinerU", "text": "PDF와 오피스 문서를 AI가 읽기 좋은 마크다운·JSON으로 바꿔 준다.", "score": 8},
+    {"kind": "try", "ref": "repo:opendatalab/MinerU", "name": "MinerU", "text": "PDF와 오피스 문서를 AI가 읽기 좋은 마크다운이나 JSON으로 바꿔 준다.", "score": 8},
     {"kind": "get", "ref": "model:FermionResearch/Neutrino-2", "name": "Neutrino-2", "text": "260억 파라미터 추론 모델을 4.8GB로 줄였다. 16GB 맥북 에어에서 돈다고 밝혔다.", "score": 8.5},
     {"kind": "care", "ref": "thread:mistralai/NemoChonk-Nano-95B-A7B-Preview#71", "name": "Mistral 5 Nano 반복", "text": "생각 단계에서 같은 말을 끝없이 되풀이한다는 사용자 보고가 여럿 나왔다.", "score": 7}
   ],
@@ -24,7 +24,7 @@
     "walidboulanouar/freefall": {"kind": "조종 앱", "ai": true, "text": "말로 시키면 화면을 보며 대신 클릭하는 음성 에이전트다. 원하는 모델을 골라 쓴다.", "why_now": "일부 동작에서 빠졌던 실행 전 확인 절차를 채운 안전 수정판이 나왔다.", "talk": ""},
     "wrong-nebula/sculta": {"kind": "도구", "ai": true, "text": "에이전트가 블렌더 없이 명령줄이나 MCP로 3D 모델을 만들고 미리 볼 수 있는 작은 엔진이다.", "why_now": "미리보기 화면에 금속 질감 반사와 바닥 그림자가 더해졌다.", "talk": ""},
     "Ray-lea/Argus": {"kind": "PC 도구", "ai": false, "text": "윈도우 기본 작업 관리자 대신 쓰는 프로그램이다. 지난 시점의 바쁜 프로세스도 되짚는다.", "why_now": "실행 파일의 디지털 서명을 확인해 서명이 없거나 잘못되면 표시한다.", "talk": ""},
-    "CyberTofue/Superintelligence-1": {"kind": "작은 모델", "ai": true, "text": "7290만 파라미터짜리 작은 추론 모델이다. 수학·과학 문제에서 훨씬 큰 모델을 앞선다고 밝혔다.", "why_now": "여러 번 주고받는 대화와 추론을 다듬은 1.1판이 나왔다.", "talk": "작은 추론 핵심에 필요한 정보를 찾아 붙이는 방식에 기대를 거는 쪽과 어디에 쓰냐고 묻는 쪽이 갈린다."},
+    "CyberTofue/Superintelligence-1": {"kind": "작은 모델", "ai": true, "text": "7290만 파라미터짜리 작은 추론 모델이다. 수학과 과학에서 GPT-3, Llama 2 같은 옛 모델을 앞선다고 밝혔다.", "why_now": "여러 번 주고받는 대화와 추론을 다듬은 1.1판이 나왔다.", "talk": "작은 추론 핵심에 필요한 정보를 찾아 붙이는 방식에 기대를 거는 쪽과 어디에 쓰냐고 묻는 쪽이 갈린다."},
     "daedlock/hyperbox": {"kind": "메일 앱", "ai": false, "text": "여러 메일 계정을 한 창에서 빠르게 여는 메일 프로그램이다. 메일은 내 컴퓨터에 저장된다.", "why_now": "", "talk": "사용 기록을 보내는 분석 도구가 기본으로 켜져 있는데 눈에 띄게 알리지 않는다는 지적이 나왔다."}
   },
   "skills": [
@@ -37,11 +37,11 @@
   "models": {
     "meta-models/Muse-Glimmer-1.5-30B": {"name": "Muse Glimmer 1.5", "maker": "Meta", "text": "코딩과 여러 단계 작업에 맞춘 300억 파라미터 모델로, 개인 컴퓨터에서 돌리기를 염두에 뒀다.", "why_now": "", "talk": ""},
     "Qwen/Qwen4-35B-A3B": {"name": "Qwen4 35B", "maker": "Qwen", "text": "글과 이미지를 읽는 모델이다. 효율적인 추론을 노린 Qwen4 구조라 직접 띄워 쓰기 좋다고 밝혔다.", "why_now": "", "talk": "사용 후기에는 새 35B도 이전 27B만큼 생각을 지나치게 길게 한다는 의견이 있다."},
-    "mistralai/NemoChonk-Nano-95B-A7B-Preview": {"name": "Mistral 5 Nano 미리보기", "maker": "Mistral", "text": "전체 952억 중 67억 파라미터만 써서 GPU 한 장으로 돌리고, 100만 토큰까지 읽는다고 밝혔다.", "why_now": "", "talk": "생각 단계에서 반복에 빠진다는 보고가 있고, 양자화 파일이나 설정 탓이라는 의견도 있다."},
+    "mistralai/NemoChonk-Nano-95B-A7B-Preview": {"name": "Mistral 5 Nano 미리보기", "maker": "Mistral", "text": "전체 952억 파라미터 중 67억만 써서 답한다. H100 한 장에서 돌고 100만 토큰까지 읽는다고 밝혔다.", "why_now": "", "talk": "생각 단계에서 반복에 빠진다는 보고가 있고, 양자화 파일이나 설정 탓이라는 의견도 있다."},
     "deepseek-ai/DeepSeek-V4.1-Flash-1214": {"name": "DeepSeek V4.1 Flash", "maker": "DeepSeek", "text": "몇 배 큰 공개 모델과 맞먹지만 선두 비공개 모델에는 아직 못 미친다고 밝혔다.", "why_now": "", "talk": "M5 Ultra 맥 두 대를 묶어 원본 가중치를 그대로 돌렸다는 사용자가 나왔다."},
     "zai-org/GLM-5.4": {"name": "GLM-5.4", "maker": "Z.ai", "text": "코딩을 바탕으로 더 넓은 일을 푸는 대형 모델이다. 2~3조 파라미터급 성능이라고 밝혔다.", "why_now": "가중치가 공개돼 직접 내려받아 돌릴 수 있게 됐다.", "talk": "기대에 못 미치고 순위표가 체감과 다르다는 의견, 집에서 돌리기엔 장비가 너무 비싸다는 말이 있다."},
     "thinkingmachines/Inkling-2-Mini": {"name": "Inkling 2 Mini", "maker": "Thinking Machines", "text": "글과 이미지를 받아 글로 답하는 범용 모델이다. 고쳐 학습시켜 제품에 넣을 수 있게 공개했다.", "why_now": "", "talk": ""},
-    "FermionResearch/Neutrino-2": {"name": "Neutrino-2", "maker": "Fermion Research", "text": "4.8GB로 줄이고도 아홉 시험에서 원래 공개판 정확도의 98.8%를 지켰다고 밝혔다.", "why_now": "12월 23일 공개돼 Hacker News에서 큰 토론이 붙었다.", "talk": "노트북용으로 반기는 반응과, 대기업 사용을 막는 라이선스라 공개 모델로 보기 어렵다는 의견이 있다."},
+    "FermionResearch/Neutrino-2": {"name": "Neutrino-2", "maker": "Fermion Research", "text": "Inkling 2 Mini를 4.8GB로 줄였다. 아홉 시험에서 원래 정확도의 98.8%를 지켰다고 밝혔다.", "why_now": "12월 23일 공개돼 Hacker News에서 큰 토론이 붙었다.", "talk": "노트북용으로 반기는 반응과, 대기업 사용을 막는 라이선스라 공개 모델로 보기 어렵다는 의견이 있다."},
     "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF": {"name": "Muse Glimmer Ora 압축판", "maker": "oracomputing", "text": "Muse Glimmer 1.5를 llama.cpp용 8.9GB로 줄였다. 원본 정확도의 98.9%를 지켰다고 밝혔다.", "why_now": "12월 22일 공개된 압축판이다.", "talk": ""},
     "TelegramMessenger/TinyASR": {"name": "TinyASR", "maker": "Telegram", "text": "75개 언어 음성을 글로 받아쓴다. 모델 하나가 30~38MiB라 폰과 브라우저에서도 돈다.", "why_now": "", "talk": ""},
     "apple/FLiTo": {"name": "FLiTo", "maker": "Apple", "text": "사진 한 장으로 3D를 만든다. M5 Max 맥북에서 3.2초 걸린다고 밝혔다.", "why_now": "", "talk": ""},
@@ -71,6 +71,6 @@
   "issues": [
     {"label": "주의", "ref": "thread:mistralai/NemoChonk-Nano-95B-A7B-Preview#71", "title": "Mistral 5 Nano, 생각이 맴돈다는 보고", "text": "같은 계획을 멈출 때까지 되풀이한다는 사용자 글이다. 다른 모델에서 쓰던 설정과 KV 캐시 형식을 확인하라는 조언이 있지만, 권장값으로도 겪었다는 사람이 있다."},
     {"label": "검증 필요", "ref": "post:/posts/SeaWolf-AI/870342300947100", "title": "CPU 서버가 H200 8장을 이겼다는 주장", "text": "SeaWolf-AI는 역전파 없는 구조 EGNIUM이 CPU 서버 한 대로 더 빠르고 높은 점수를 냈다고 밝혔다. 상금 대회를 알리는 글에 실린 자체 수치라 외부 확인을 기다리는 편이 좋다."},
-    {"label": "소식", "ref": "post:/posts/Enderchef/730316182330183", "title": "소비자용 GPU로 나흘 학습한 작은 모델", "text": "Enderchef가 145M 파라미터 모델 TinyNX를 공개했다. 비슷한 크기 모델들을 앞선다고 밝혔지만 원점수는 Boris-2가 더 높다. 자동완성 같은 용도라면 모델 설명을 살펴보자."}
+    {"label": "소식", "ref": "post:/posts/Enderchef/730316182330183", "title": "소비자용 GPU로 나흘 학습한 작은 모델", "text": "Enderchef가 1억 4500만 파라미터 모델 TinyNX를 공개했다. 비슷한 크기 모델들을 앞선다고 밝혔지만 원점수는 Boris-2가 더 높다. 자동완성 같은 용도라면 모델 설명을 살펴보자."}
   ]
 }

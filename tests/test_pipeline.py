@@ -1,5 +1,5 @@
 """네트워크 없이 도는 테스트. python3 -m unittest tests.test_pipeline"""
-import copy, http.server, json, os, stat, subprocess, sys, tempfile, threading, unittest
+import copy, http.server, json, os, subprocess, sys, tempfile, threading, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -98,24 +98,41 @@ class Newsroom(unittest.TestCase):
         r = self.start(); self.assertEqual(r.returncode, 1); self.assertIn('쓰기 권한', r.stderr); self.assertNotIn('쓸 파일', r.stdout)
 
 
+GH = '''#!{py}
+import json, pathlib, sys
+t = pathlib.Path({t!r}); a = sys.argv[1:]; f = t / 'issues.json'; have = json.loads(f.read_text()) if f.exists() else []
+with open(t / 'calls', 'a') as c: c.write(' '.join(a[:2]) + chr(10))
+if a[:2] == ['issue', 'list']: print(json.dumps(have))
+if a[:2] == ['issue', 'create']: have.append({{'title': a[a.index('--title') + 1], 'body': a[a.index('--body') + 1]}}); f.write_text(json.dumps(have)); print('https://github.com/me/x/issues/' + str(len(have)))
+'''
+
+
 class Notify(unittest.TestCase):
-    def test_sends_once(self):
-        d, e, _ = sample(); got = []
+    """가짜 Discord와 가짜 gh로 실제 스크립트를 돌린다."""
+    def setUp(self):
+        d, e, _ = sample(); self.got, self.status, case = [], 204, self
         class H(http.server.BaseHTTPRequestHandler):
             def do_GET(self): self.send_response(200); self.end_headers(); self.wfile.write(b'issue 2026-12-27')
-            def do_POST(self): got.append(json.loads(self.rfile.read(int(self.headers['Content-Length'])))); self.send_response(204); self.end_headers()
+            def do_POST(self): case.got.append(json.loads(self.rfile.read(int(self.headers['Content-Length'])))['content']); self.send_response(case.status); self.end_headers()
             def log_message(self, *a): pass
-        srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start(); base = f'http://127.0.0.1:{srv.server_port}'
-        with tempfile.TemporaryDirectory() as t:
-            t = Path(t); (t / 'pipeline').mkdir(); (t / 'data').mkdir(); (t / 'editions').mkdir(); (t / 'bin').mkdir()
-            for f in ('notify.py', 'render.py'): (t / 'pipeline' / f).write_text((ROOT / 'pipeline' / f).read_text(encoding='utf-8'), encoding='utf-8')
-            (t / 'data/2026-12-27.json').write_text(json.dumps(d)); (t / 'editions/2026-12-27.json').write_text(json.dumps(e))
-            gh = t / 'bin/gh'; gh.write_text(f'#!/bin/sh\ncase "$1 $2" in "issue list") cat {t}/issues 2>/dev/null || echo "[]";; "issue create") echo \'[{{"title":"12월 27일 일요일: x"}}]\' > {t}/issues;; esac\n'); gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
-            env = {**os.environ, 'PATH': f'{t}/bin:' + os.environ['PATH'], 'SITE': base, 'PUSH_URL': base + '/hook', 'GITHUB_REPOSITORY': 'me/x', 'GITHUB_REPOSITORY_OWNER': 'me', 'ISSUE_DATE': '2026-12-27', 'RETRY_SECONDS': '0'}
-            run = lambda: subprocess.run([sys.executable, str(t / 'pipeline/notify.py')], env=env, capture_output=True, text=True, timeout=30)
-            a, b = run(), run()
-        srv.shutdown(); self.assertEqual((a.returncode, b.returncode, len(got)), (0, 0, 1), a.stderr + b.stderr); self.assertIn('이미 보냈다', b.stdout)
-        self.assertIn('**조심할 것** 변형 파일', got[0]['content']); self.assertIn('/2026-12-27/', got[0]['content']); self.assertLess(len(got[0]['content']), 2000)
+        srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start(); self.addCleanup(srv.server_close); self.addCleanup(srv.shutdown)
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup); self.t = t = Path(tmp.name); self.base = f'http://127.0.0.1:{srv.server_port}'
+        for x in ('pipeline', 'data', 'editions', 'bin'): (t / x).mkdir()
+        for f in ('notify.py', 'render.py'): (t / 'pipeline' / f).write_text((ROOT / 'pipeline' / f).read_text(encoding='utf-8'), encoding='utf-8')
+        (t / 'data/2026-12-27.json').write_text(json.dumps(d)); (t / 'editions/2026-12-27.json').write_text(json.dumps(e)); g = t / 'bin/gh'; g.write_text(GH.format(py=sys.executable, t=str(t))); g.chmod(0o755)
+    def send(self, *args, hook='/secret-hook', **env):
+        env = {**os.environ, 'PATH': f'{self.t}/bin:' + os.environ['PATH'], 'SITE': self.base, 'PUSH_URL': hook and self.base + hook, 'GITHUB_REPOSITORY': 'me/x', 'GITHUB_REPOSITORY_OWNER': 'me', 'RETRY_SECONDS': '0', **env}
+        return subprocess.run([sys.executable, str(self.t / 'pipeline/notify.py'), *args], env=env, capture_output=True, text=True, timeout=30)
+    def issues(self): return json.loads((self.t / 'issues.json').read_text())
+    def test_sends_once(self):
+        a, b = self.send(ISSUE_DATE='2026-12-27'), self.send(ISSUE_DATE='2026-12-27'); self.assertEqual((a.returncode, b.returncode, len(self.got), len(self.issues())), (0, 0, 1, 1), a.stderr + b.stderr); self.assertIn('이미 보냈다', b.stdout)
+        self.assertIn('**조심할 것** 변형 파일', self.got[0]); self.assertIn('/2026-12-27/', self.got[0]); self.assertLess(len(self.got[0]), 2000); self.assertTrue(self.issues()[0]['body'].endswith('@me'))
+    def test_trial_does_not_use_up_the_day(self):
+        self.send('--test'); self.send('--test'); r = self.send(ISSUE_DATE='2026-12-27'); self.assertEqual((r.returncode, len(self.got)), (0, 3), r.stderr)
+        self.assertEqual([x.startswith('**[시험] ') for x in self.got], [True, True, False]); self.assertEqual([i['title'].startswith('[시험] ') for i in self.issues()], [True, True, False])
+    def test_without_address_mail_only(self): r = self.send('--test', hook=''); self.assertEqual((r.returncode, len(self.got), len(self.issues())), (0, 0, 1), r.stderr); self.assertIn('메일만', r.stdout)
+    def test_discord_failure_is_reported(self):
+        self.status = 404; r = self.send('--test'); self.assertEqual((r.returncode, len(self.got)), (1, 3)); self.assertIn('issue comment', (self.t / 'calls').read_text()); self.assertIn('HTTPError 404', r.stdout); self.assertNotIn('secret-hook', r.stdout + r.stderr)
 
 
 if __name__ == '__main__':

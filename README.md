@@ -18,6 +18,7 @@ GitHub의 인기 저장소와 AI 스킬, Hugging Face의 인기 모델과 논문
 | 오늘 원고 다시 쓰기 | `editions/<날짜>.json`을 지우고 claude.ai/code/routines에서 작업을 실행한다 |
 | 간이호 내기 | Actions > publish > Run workflow 에 날짜 입력 |
 | 알림 켜고 끄기 | Settings > Secrets and variables > Actions > Variables에서 `NOTIFY`를 `on`으로 두면 켜지고, 지우면 꺼진다 |
+| 시험 알림 보내기 | Actions > publish > Run workflow에서 시험에 체크한다 |
 | 알림 시각 바꾸기 | `.github/workflows/publish.yml`의 `--at 08:00` |
 | 글의 기준 바꾸기 | `EDITOR.md`, `profiles/` |
 | 모양 바꾸기 | `pipeline/style.css` (지난 호까지 한꺼번에 바뀐다) |

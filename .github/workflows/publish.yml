@@ -1,5 +1,5 @@
 # 원고가 올라오면 바로 지면을 만들어 올리고, 08:00에 알림을 보낸다.
-# 알림은 저장소 변수 NOTIFY가 on일 때만 나간다.
+# 매일 알림은 저장소 변수 NOTIFY가 on일 때만 나간다. 시험 알림은 직접 실행할 때 고른다.
 name: publish
 on:
   push:
@@ -10,6 +10,10 @@ on:
       simple:
         description: "원고 없이 간이호를 낼 날짜 (YYYY-MM-DD)"
         default: ""
+      test_notify:
+        description: "시험: 가장 최근 호로 지금 바로 알림을 보낸다"
+        type: boolean
+        default: false
 permissions: {}
 jobs:
   build:
@@ -45,7 +49,7 @@ jobs:
         uses: actions/deploy-pages@v5
   notify:
     needs: build
-    if: vars.NOTIFY == 'on'
+    if: vars.NOTIFY == 'on' || inputs.test_notify
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions: {contents: read, issues: write}
@@ -59,4 +63,5 @@ jobs:
           SITE: ${{ needs.build.outputs.site }}
           GH_TOKEN: ${{ github.token }}
           PUSH_URL: ${{ secrets.PUSH_URL }}
-        run: python3 pipeline/notify.py --at 08:00
+          TEST: ${{ inputs.test_notify }}
+        run: if [ "$TEST" = true ]; then python3 pipeline/notify.py --test; else python3 pipeline/notify.py --at 08:00; fi

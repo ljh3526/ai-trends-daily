@@ -25,7 +25,7 @@ warnings = []
 
 
 def http(url, tries=3, timeout=20):
-    head = {'User-Agent': 'Mozilla/5.0 (compatible; ai-trends-daily/1.0)'}
+    head = {'User-Agent': 'Mozilla/5.0'}
     if url.startswith('https://api.github.com') and os.environ.get('GITHUB_TOKEN'):
         head['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
     for n in range(tries):

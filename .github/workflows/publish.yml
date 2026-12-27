@@ -1,0 +1,62 @@
+# 원고가 올라오면 바로 지면을 만들어 올리고, 08:00에 알림을 보낸다.
+# 알림은 저장소 변수 NOTIFY가 on일 때만 나간다.
+name: publish
+on:
+  push:
+    branches: [main]
+    paths: ["editions/**", "pipeline/render.py", "pipeline/style.css"]
+  workflow_dispatch:
+    inputs:
+      simple:
+        description: "원고 없이 간이호를 낼 날짜 (YYYY-MM-DD)"
+        default: ""
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions: {contents: read, pages: write, id-token: write}
+    concurrency:
+      group: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      site: ${{ steps.pages.outputs.base_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with: {ref: main}
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - id: pages
+        uses: actions/configure-pages@v6
+      - env:
+          BASE: ${{ steps.pages.outputs.base_url }}
+          SIMPLE: ${{ inputs.simple }}
+        run: |
+          pip install -q pillow
+          python -m unittest -q tests.test_pipeline
+          day=$(TZ=Asia/Seoul date +%F)
+          if [ -f "editions/$day.json" ]; then python pipeline/check.py "$day"; fi
+          if [ -n "$SIMPLE" ]; then python pipeline/render.py --base "$BASE" --simple "$SIMPLE"; else python pipeline/render.py --base "$BASE"; fi
+      - uses: actions/upload-pages-artifact@v5
+        with: {path: site}
+      - id: deploy
+        uses: actions/deploy-pages@v5
+  notify:
+    needs: build
+    if: vars.NOTIFY == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: {contents: read, issues: write}
+    concurrency:
+      group: notify
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+        with: {ref: main}
+      - env:
+          SITE: ${{ needs.build.outputs.site }}
+          GH_TOKEN: ${{ github.token }}
+          PUSH_URL: ${{ secrets.PUSH_URL }}
+        run: python3 pipeline/notify.py --at 08:00

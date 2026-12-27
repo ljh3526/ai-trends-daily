@@ -1,0 +1,425 @@
+{
+ "date": "2026-12-27",
+ "cover": {
+  "github": {
+   "headline": [
+    "손안에",
+    "모이는",
+    "에이전트"
+   ],
+   "why": "여러 코딩 에이전트를 폰에서 다루는 앱이 함께 올랐다."
+  },
+  "hf": {
+   "headline": [
+    "내 PC로",
+    "파고든",
+    "큰 모델"
+   ],
+   "why": "큰 모델을 몇 GB로 줄이거나 GPU 한 장에 올리려는 모델이 눈에 띈다."
+  }
+ },
+ "picks": [
+  {
+   "kind": "try",
+   "ref": "repo:kalil0321/reverse-api-engineer",
+   "name": "reverse-api-engineer",
+   "text": "웹사이트가 쓰는 API를 찾아 호출 코드로 만든다. 대상 사이트 약관은 확인하자.",
+   "score": 8
+  },
+  {
+   "kind": "get",
+   "ref": "model:meta-models/Muse-Glimmer-1.5-30B",
+   "name": "Muse Glimmer 1.5 30B",
+   "text": "내 컴퓨터에서 코딩과 여러 단계 작업을 맡기려고 만든 300억 매개변수 모델이다.",
+   "score": 8
+  },
+  {
+   "kind": "care",
+   "ref": "post:/posts/darkc0de/275632578318413",
+   "name": "Qwen4 무검열 변형 파일",
+   "text": "원격조종 악성코드가 심긴 파일이 있다는 경고가 올라왔다. 출처를 확인하자.",
+   "score": 9
+  }
+ ],
+ "repos": {
+  "ccch1mneyyy/dsh-Go": {
+   "kind": "조종 앱",
+   "ai": true,
+   "text": "Claude Code, Codex 같은 에이전트를 폰에서 돌리거나 내 컴퓨터를 원격으로 조종한다.",
+   "why_now": "",
+   "talk": ""
+  },
+  "stablyai/orca": {
+   "kind": "조종 앱",
+   "ai": true,
+   "text": "내 구독으로 봇 여러 개를 굴린다. Slack에서 버그 수정을 맡기면 테스트한 PR을 가져온다.",
+   "why_now": "봇을 고정하고 내 확인이 필요한 봇을 바로 알아본다.",
+   "talk": ""
+  },
+  "kalil0321/reverse-api-engineer": {
+   "kind": "도구",
+   "ai": true,
+   "text": "웹사이트를 한 번 둘러보면 그 사이트가 쓰는 API를 찾아 호출 코드로 만들어 준다.",
+   "why_now": "민감한 기록은 내 컴퓨터 안에서만 처리하는 모드가 생겼다.",
+   "talk": ""
+  },
+  "Thysrael/Horizon": {
+   "kind": "자동화",
+   "ai": true,
+   "text": "여러 곳의 글을 모아 거르고 중복을 없앤 뒤 영어와 중국어 뉴스 요약을 매일 만든다.",
+   "why_now": "2.0부터 글 종류와 취향에 맞춰 채점과 요약 방식을 바꾼다.",
+   "talk": ""
+  },
+  "nextlevelbuilder/ui-ux-pro-max-skill": {
+   "kind": "스킬",
+   "ai": true,
+   "text": "코딩 에이전트가 화면을 만들 때 디자인 체계를 잡아 주는 스킬이다.",
+   "why_now": "",
+   "talk": ""
+  },
+  "pingdotgg/t3code": {
+   "kind": "조종 앱",
+   "ai": true,
+   "text": "내 컴퓨터의 코딩 에이전트를 한 화면에서 다루고, 다음 단계는 폰에서 승인한다.",
+   "why_now": "GitHub Copilot이 내장됐고, 창을 닫아도 에이전트가 계속 돈다.",
+   "talk": ""
+  },
+  "BaaRai/ARTEX": {
+   "kind": "보안 도구",
+   "ai": true,
+   "text": "AI가 모의 해킹을 스스로 진행하고 발견마다 요청과 응답 증거를 남긴다. 허가받은 대상에만 써야 한다.",
+   "why_now": "",
+   "talk": ""
+  },
+  "affaan-m/ECC": {
+   "kind": "스킬",
+   "ai": true,
+   "text": "코딩 에이전트에 스킬, 기억, 보안 점검 같은 작업 방식을 한꺼번에 얹는 묶음이다.",
+   "why_now": "",
+   "talk": ""
+  },
+  "thesysdev/openui": {
+   "kind": "개발 도구",
+   "ai": true,
+   "text": "AI 답변을 글 대신 버튼과 표가 있는 화면으로 그려 주는 틀이다.",
+   "why_now": "",
+   "talk": ""
+  },
+  "RxinnotRstar/Rxinns-video-museum": {
+   "kind": "AI 아님",
+   "ai": false,
+   "text": "인터넷에서 유행했다가 보기 어려워진 영상을 모아 두는 저장소다.",
+   "why_now": "",
+   "talk": ""
+  },
+  "walidboulanouar/freefall": {
+   "kind": "조종 앱",
+   "ai": true,
+   "text": "말로 시키면 화면을 보며 대신 클릭하는 에이전트다. 내 컴퓨터의 모델도 붙일 수 있다.",
+   "why_now": "일부 동작에 빠졌던 실행 전 확인 절차를 채웠다.",
+   "talk": ""
+  },
+  "wrong-nebula/sculta": {
+   "kind": "도구",
+   "ai": true,
+   "text": "AI 에이전트가 화면 없이 명령만으로 3D 모형을 만들고 다듬는 작은 엔진이다.",
+   "why_now": "미리보기 그림의 재질 표현과 바닥 그림자가 나아졌다.",
+   "talk": ""
+  },
+  "Ray-lea/Argus": {
+   "kind": "AI 아님",
+   "ai": false,
+   "text": "Windows 작업 관리자를 대신한다. 지난 시점에 어떤 프로그램이 바빴는지도 볼 수 있다.",
+   "why_now": "서명이 없거나 잘못된 프로세스를 이름 옆에 표시한다.",
+   "talk": ""
+  },
+  "Tencent-Hunyuan/Hy4.1-flash": {
+   "kind": "모델",
+   "ai": true,
+   "text": "글과 이미지를 받아 답하는 Tencent의 비용 절약형 모델이다. 업무와 화면 개발을 겨냥했다.",
+   "why_now": "12월 22일에 새로 공개됐다.",
+   "talk": "싸고 빠르다는 기대가 있는 한편, 이전 4판은 쓸 만해도 경쟁 모델에 밀렸다는 의견도 있다."
+  },
+  "daedlock/hyperbox": {
+   "kind": "AI 아님",
+   "ai": false,
+   "text": "메일, 일정, 예약 링크를 한 창에서 다루는 빠른 메일 앱이다. Linux, macOS, Windows를 지원한다.",
+   "why_now": "",
+   "talk": "사용 정보를 보내는 분석 기능이 기본으로 켜져 있는데 눈에 띄게 알리지 않는다는 경고가 나왔다."
+  }
+ },
+ "skills": [
+  {
+   "repo": "alibaba/open-code-review",
+   "when": "변경한 코드에 줄 단위 리뷰를 받고 싶을 때",
+   "commands": [
+    0
+   ]
+  },
+  {
+   "repo": "obra/superpowers",
+   "when": "에이전트가 정해진 개발 절차를 따르게 할 때",
+   "commands": [
+    0
+   ]
+  },
+  {
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "when": "화면 디자인의 기준을 잡고 싶을 때",
+   "commands": [
+    0,
+    1
+   ]
+  },
+  {
+   "repo": "google-gemini/demolab",
+   "when": "여러 에이전트로 주제를 깊게 조사할 때",
+   "commands": [
+    0
+   ]
+  }
+ ],
+ "talk": [
+  "Tencent-Hunyuan/Hy4.1-flash",
+  "daedlock/hyperbox"
+ ],
+ "models": {
+  "meta-models/Muse-Glimmer-1.5-30B": {
+   "name": "Muse Glimmer 1.5",
+   "maker": "Meta",
+   "text": "코딩과 여러 단계 작업용 300억 매개변수 모델이다. 내 컴퓨터에서 효율적으로 돌리는 데 중점을 뒀다.",
+   "why_now": "",
+   "talk": "한 사용자는 이 모델과 Qwen 4보다 Mistral 5 Nano가 낫다며 기본 모델로 쓴다고 했다."
+  },
+  "Qwen/Qwen4-35B-A3B": {
+   "name": "Qwen4 35B",
+   "maker": "Qwen",
+   "text": "글과 이미지를 읽는 모델이다. 내 서버에서 돌릴 수 있고 커뮤니티의 로컬 활용이 활발하다고 밝혔다.",
+   "why_now": "",
+   "talk": "한 사용자는 이전 27b만큼이나 생각을 지나치게 길게 한다고 느꼈다."
+  },
+  "mistralai/NemoChonk-Nano-95B-A7B-Preview": {
+   "name": "Mistral 5 Nano 미리보기",
+   "maker": "Mistral",
+   "text": "950억 매개변수 중 67억만 써서 답한다. H100 한 장에서 돌고 100만 토큰을 읽는다고 밝혔다.",
+   "why_now": "",
+   "talk": "생각이 너무 길고 코드가 장황하다는 불만이 있고, 생각 분량을 제한하니 낫다는 경험도 나왔다."
+  },
+  "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+   "name": "DeepSeek V4.1 Flash",
+   "maker": "DeepSeek",
+   "text": "도구를 동시에 불러 작업 대기 시간을 줄인 개선판이다. 몇 배 큰 공개 모델과 맞먹는다고 밝혔다.",
+   "why_now": "",
+   "talk": "M5 Ultra 두 대로 돌린 사례가 나왔고, V100 40장이 처리량은 낫지만 한 요청은 훨씬 느리다는 비교도 있다."
+  },
+  "zai-org/GLM-5.4": {
+   "name": "GLM-5.4",
+   "maker": "Z.ai",
+   "text": "코드를 바탕으로 더 넓은 문제를 푸는 모델이다. 2조~3조 매개변수급 지능이라고 밝혔다.",
+   "why_now": "모델 파일이 공개돼 직접 내려받을 수 있다.",
+   "talk": "순위표 성적이 실제 사용감과 다르고 실망스럽다는 의견, 집에서 돌리기는 어렵다는 지적이 있다."
+  },
+  "nvidia/Nemotron-Labs-Cascade-3-30B-A3B": {
+   "name": "Nemotron Cascade 3",
+   "maker": "NVIDIA",
+   "text": "300억 중 30억 매개변수만 쓰는 코딩 에이전트용 모델이다. 동급 최고 성능이라고 밝혔다.",
+   "why_now": "",
+   "talk": ""
+  },
+  "FermionResearch/Neutrino-2": {
+   "name": "Neutrino-2",
+   "maker": "Fermion",
+   "text": "264억 매개변수 추론 모델을 4.8GB로 줄였다. 원래 정확도의 98.8%를 지킨다고 밝혔다.",
+   "why_now": "12월 23일 공개 뒤 Hacker News에서 큰 토론이 열렸다.",
+   "talk": "대기업 사용을 막는 조건이 있어 공개 모델이라 부르기 어렵다는 반론이 있다."
+  },
+  "LoyalAI/loyal-6gb": {
+   "name": "Loyal 6GB",
+   "maker": "Loyal AI",
+   "text": "270억 매개변수 모델을 6GB 파일 하나에 담았다. 노트북에서 개인 비서로 쓰도록 만들었다.",
+   "why_now": "",
+   "talk": ""
+  },
+  "apple/FLiTo": {
+   "name": "FLiTo",
+   "maker": "Apple",
+   "text": "그림 한 장을 3D로 바꾼다. M5 Max 맥북에서 3.2초 걸린다고 밝혔다.",
+   "why_now": "",
+   "talk": ""
+  },
+  "facebook/ActionMeshV2": {
+   "name": "ActionMeshV2",
+   "maker": "Meta",
+   "text": "영상 속 움직임을 따라 3D 모형을 움직이게 한다. NVIDIA GPU가 필요하다.",
+   "why_now": "",
+   "talk": ""
+  },
+  "DataifyResearch/Minimax-h3_Singularity_V3": {
+   "name": "H3 Singularity V3",
+   "maker": "Dataify",
+   "text": "MiniMax-H3를 바탕으로 만든 영상 생성 모델이다. 격한 동작과 복잡한 카메라 움직임에 힘을 줬다.",
+   "why_now": "",
+   "talk": ""
+  }
+ },
+ "small": [
+  "FermionResearch/Neutrino-2",
+  "LoyalAI/loyal-6gb"
+ ],
+ "others": [
+  "apple/FLiTo",
+  "facebook/ActionMeshV2",
+  "DataifyResearch/Minimax-h3_Singularity_V3"
+ ],
+ "spaces": [
+  {
+   "id": "OpenEvals/local-llm-leaderboard",
+   "name": "로컬 모델 순위표",
+   "text": "압축·개조한 공개 모델을 에이전트 작업 성적으로 비교한다."
+  },
+  {
+   "id": "harness-hub/harness-leaderboard",
+   "name": "에이전트 도구 순위표",
+   "text": "내 모델에 어떤 코딩 에이전트 실행 도구가 맞는지 비교한다."
+  }
+ ],
+ "papers": [
+  {
+   "id": "2612.39766",
+   "title": "AI는 웹사이트의 동작을 잘 베끼지 못한다",
+   "short": "WebsiteBench",
+   "text": "웹사이트를 둘러보고 똑같이 만들게 했더니 8개 모델의 시험 통과율이 7.3~26.1%였다. 덜 살펴보거나, 본 것을 구현하지 못하거나, 일찍 멈췄다.",
+   "figure": null
+  },
+  {
+   "id": "2612.41450",
+   "title": "에이전트의 자기 개선 폭은 모델마다 크게 다르다",
+   "short": "RSIBench",
+   "text": "에이전트가 자기 실행 틀을 고치게 하고 처음 보는 과제로 쟀다. Claude Opus 5는 8.33%p 올랐지만 GPT-5.5는 0.55%p에 그쳤다.",
+   "figure": {
+    "type": "bars",
+    "caption": "처음 보는 과제의 점수 상승폭(%p)",
+    "rows": [
+     [
+      "Claude Opus 5",
+      8.33,
+      "+8.33"
+     ],
+     [
+      "GPT-5.5",
+      0.55,
+      "+0.55"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2612.18102",
+   "title": "최고 모델도 심어 둔 취약점을 다 못 찾는다",
+   "short": "CyberPlayground",
+   "text": "오픈소스 90개에 새로 만든 취약점 501개를 심어 AI에게 감사를 맡겼다. 9개 최신 모델 중 가장 강한 것도 61.7%만 찾아냈다.",
+   "figure": null
+  },
+  {
+   "id": "2612.41291",
+   "title": "마지막 시험을 통과해도 옛 기능은 깨진다",
+   "short": "3DGameAgentBench",
+   "text": "요구를 바꿔 가며 3D 게임을 만들게 했다. 마지막 요청의 시험을 모두 통과한 결과물 53개 중 25개가 앞선 요구의 시험에서는 하나 이상 실패했다.",
+   "figure": {
+    "type": "dots",
+    "caption": "마지막 시험 통과 53개 중 앞선 시험 실패 25개",
+    "total": 53,
+    "filled": 25
+   }
+  },
+  {
+   "id": "2612.35593",
+   "title": "듣고 보면서 컴퓨터를 조작하는 공개 에이전트",
+   "short": "MiniSkydive",
+   "text": "추가 학습 없이, 말하는 동안에도 움직이고 끼어들면 바로 반응하게 설계했다. 데스크톱 과제에서 신중형 에이전트와 비슷한 성적을 18.4% 적은 단계로 냈다.",
+   "figure": null
+  }
+ ],
+ "topics": [
+  {
+   "name": "에이전트 평가·검증",
+   "ids": [
+    "2612.39766",
+    "2612.41450",
+    "2612.18102",
+    "2612.41291",
+    "2612.35410",
+    "2612.20556"
+   ]
+  },
+  {
+   "name": "에이전트 설계",
+   "ids": [
+    "2612.36899",
+    "2612.35593",
+    "2612.31967",
+    "2612.39625",
+    "2612.39353"
+   ]
+  },
+  {
+   "name": "로봇·세계 모델",
+   "ids": [
+    "2612.37079",
+    "2612.35234",
+    "2612.37522",
+    "2612.41454",
+    "2612.37438",
+    "2612.35038"
+   ]
+  },
+  {
+   "name": "3D·영상",
+   "ids": [
+    "2612.31363",
+    "2612.39578",
+    "2612.38897",
+    "2612.41443",
+    "2612.41441",
+    "2612.29558",
+    "2612.38632",
+    "2612.35478"
+   ]
+  },
+  {
+   "name": "모델 효율·학습",
+   "ids": [
+    "2612.37744",
+    "2612.36522",
+    "2612.40502",
+    "2612.38977"
+   ]
+  },
+  {
+   "name": "그 밖",
+   "ids": [
+    "2612.38500"
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "label": "주의",
+   "ref": "post:/posts/darkc0de/275632578318413",
+   "title": "Qwen4 무검열 파일에 악성코드 경고",
+   "text": "darkc0de라는 사용자가 Hugging Face의 Qwen4 무검열 GGUF에 원격조종 악성코드가 심겼다고 경고했다. 자료만으로는 어느 파일인지 확인되지 않는다. 출처가 불분명한 파일은 받지 말자."
+  },
+  {
+   "label": "논쟁",
+   "ref": "hn:51042083",
+   "title": "Codex가 작곡 요청을 거절한다",
+   "text": "Codex가 MIDI나 악보, 코드로 새 음악을 짓는 일을 거절한다는 글이 화제다. 댓글에는 저작권 때문일 것이라는 추측과 공개 모델로 옮겨 가게 될 것이라는 의견이 있다. 작곡에 쓴다면 대안을 살펴보자."
+  },
+  {
+   "label": "소식",
+   "ref": "hn:51023701",
+   "title": "GLM-5.4 모델 파일 공개",
+   "text": "Z.ai의 GLM-5.4를 직접 내려받을 수 있게 됐다. 댓글에는 실망스럽다는 평과, 개인이 돌리기에는 장비가 너무 비싸다는 지적이 있다. 쓰기 전에 내 작업으로 시험해 보자."
+  }
+ ]
+}

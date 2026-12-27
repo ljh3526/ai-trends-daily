@@ -1,0 +1,13 @@
+{
+  "ai": {"provider": "anthropic", "model": "unused-collect-only", "api_key_env": "UNUSED", "languages": ["en"]},
+  "processing": {"profiles_dir": "profiles", "default_profile": "tech-news"},
+  "collection": {"time_window_hours": 48},
+  "sources": {
+    "github": [],
+    "rss": [],
+    "hackernews": {"enabled": true, "fetch_top_stories": 150, "min_score": 40},
+    "reddit": {"enabled": true, "fetch_comments": 5, "subreddits": [
+      {"subreddit": "LocalLLaMA", "sort": "hot", "fetch_limit": 25, "min_score": 30}
+    ]}
+  }
+}

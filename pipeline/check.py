@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""원고를 검사한다. 형식, 길이, 빠진 항목, 그리고 글 속 숫자가 근거 자료에 있는지 본다.
+
+사용: python3 pipeline/check.py YYYY-MM-DD   (문제가 있으면 목록을 보여 주고 1로 끝난다)
+"""
+import json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BANNED = re.compile(r'혁신적|획기적|게임 ?체인저|각광|돌풍|열풍|를 통해|을 통해|에 대한|!|https?:|www\.|[<>]|[\U0001F000-\U0001FAFF\u2600-\u27BF]')
+UNIT = {'만': 1e4, '억': 1e8, '조': 1e12, 'k': 1e3, 'm': 1e6, 'b': 1e9, 't': 1e12, 'million': 1e6, 'billion': 1e9, 'trillion': 1e12, 'thousand': 1e3}
+NUM = re.compile(r'(\d[\d,]*(?:\.\d+)?)[\s-]*(만|억|조|million|billion|trillion|thousand|[kKmMbBtT](?![a-zA-Z]))?')
+
+
+def values(text):
+    out = set()
+    for n, u in NUM.findall(text):
+        v = float(n.replace(',', '')); out.add(v)
+        if u: out.add(v * UNIT[u.lower()])
+    return out
+
+
+def unsupported(text, known):
+    """근거에 없는 숫자를 돌려준다. 10 이하의 정수는 개수나 달로 흔히 쓰여 넘어간다."""
+    bad = []
+    for n, u in NUM.findall(text):
+        v = float(n.replace(',', '')) * UNIT.get((u or '').lower(), 1)
+        if v == int(v) and v <= 10: continue
+        if not any(abs(v - k) <= max(abs(k) * .015, 1e-9) for k in known): bad.append(n + (u or ''))
+    return bad
+
+
+def sections(brief):
+    parts = re.split(r'^### (\S+).*$', brief, flags=re.M); out = {}
+    for key, body in zip(parts[1::2], parts[2::2]): out[key] = out.get(key, '') + body.split('\n## ')[0]
+    return out
+
+
+def check(ed, data, brief):
+    err = []; bad = err.append; sec = sections(brief); everything = values(brief) | values(json.dumps(data))
+    ups = {i: p['up'] for i, p in data['papers'].items()}
+
+    def line(where, text, limit, known=None, need=True):
+        if not isinstance(text, str): return bad(f'{where}: 글이 아니다')
+        if need and not text.strip(): return bad(f'{where}: 비어 있다')
+        if len(text) > limit: bad(f'{where}: {len(text)}자. {limit}자까지')
+        m = BANNED.search(text)
+        if m: bad(f'{where}: 쓰지 않는 표현 「{m.group(0)}」')
+        if known is not None:
+            miss = unsupported(text, known)
+            if miss: bad(f'{where}: 근거 자료에 없는 숫자 {", ".join(miss)}')
+
+    def facts(key, extra=()):
+        d = data['repos'].get(key) or data['models'].get(key) or data['posts'].get(key) or data['threads'].get(key) or data['hn'].get(key) or {}
+        k = values(sec.get(key, '') + json.dumps(d) + data['date'] + key) | set(extra)
+        if d.get('week') and d.get('gain'): k.add(round(d['gain'] / (d['week'] / 7), 1))
+        if d.get('orig_gb') and d.get('weights_gb'): k.add(round(d['orig_gb'] / d['weights_gb']))
+        if d.get('thread'): k |= values(sec.get('thread:' + d['thread'], ''))
+        if d.get('hn'): k |= values(sec.get('hn:' + d['hn'], '') + json.dumps(data['hn'].get(d['hn'], {})))
+        return k
+
+    refs = {'repo': data['repos'], 'model': data['models'], 'post': data['posts'], 'thread': data['threads'], 'hn': data['hn']}
+    def ref_ok(where, ref, kinds):
+        kind, _, key = str(ref).partition(':')
+        if kind not in kinds or key not in refs[kind]: bad(f'{where}: 자료에 없는 ref 「{ref}」'); return None
+        return key
+
+    try:
+        if ed['date'] != data['date']: bad('date가 자료의 날짜와 다르다')
+        # 주제 분류를 먼저 본다. 표지 문장이 이 합계를 인용할 수 있다.
+        ids = [i for t in ed['topics'] for i in t['ids']]
+        lost, extra, twice = set(ups) - set(ids), set(ids) - set(ups), {i for i in ids if ids.count(i) > 1}
+        if lost or extra or twice: bad(f'topics: 빠진 논문 {sorted(lost)}, 목록에 없는 논문 {sorted(extra)}, 겹친 논문 {sorted(twice)}')
+        if not 4 <= len(ed['topics']) <= 6: bad('topics: 4~6개')
+        sums = {t['name']: sum(ups.get(i, 0) for i in t['ids']) for t in ed['topics']}; total = sum(ups.values())
+        share = {round(100 * s / total) for s in sums.values()} if total else set()
+        for t in ed['topics']: line('topics.name', t['name'], 16)
+        for side in ('github', 'hf'):
+            c = ed['cover'][side]; h = c['headline']
+            if len(h) != 3 or any(not 1 <= len(x) <= 5 for x in h): bad(f'cover.{side}.headline: 세 줄, 한 줄에 5자 이하')
+            line(f'cover.{side}.headline', ' '.join(h), 20); line(f'cover.{side}.why', c['why'], 60, everything | set(sums.values()) | share | {total, len(ups)})
+        kinds = [p['kind'] for p in ed['picks']]
+        if kinds[:2] != ['try', 'get'] or len(kinds) != 3 or kinds[2] not in ('care', 'know'): bad('picks: try, get, care(또는 know) 순서로 셋')
+        for p in ed['picks']:
+            key = ref_ok(f"picks.{p['kind']}", p['ref'], refs)
+            line(f"picks.{p['kind']}.name", p['name'], 24); line(f"picks.{p['kind']}.text", p['text'], 70, everything | facts(key) if key else None)
+        need = data['top'] + [n for n, _ in data['month']] + ed['talk']
+        for n in need:
+            if n not in ed['repos']: bad(f'repos: {n} 이 없다')
+        for n, r in ed['repos'].items():
+            if n not in data['repos']: bad(f'repos: 자료에 없는 {n}'); continue
+            k = facts(n); line(f'{n}.kind', r['kind'], 6); line(f'{n}.text', r['text'], 75, k)
+            line(f'{n}.why_now', r.get('why_now', ''), 48, k, False); line(f'{n}.talk', r.get('talk', ''), 80, k, False)
+            if r.get('talk') and not data['repos'][n].get('hn'): bad(f'{n}.talk: 댓글 자료가 없는데 썼다')
+            if not isinstance(r.get('ai'), bool): bad(f'{n}.ai: true 또는 false')
+        if len(ed['skills']) != 4: bad('skills: 넷')
+        for s in ed['skills']:
+            have = (data['repos'].get(s['repo']) or {}).get('install') or []
+            if s['repo'] not in data['skills']: bad(f"skills: 후보에 없는 {s['repo']}")
+            if not s['commands'] or any(not isinstance(i, int) or not 0 <= i < len(have) for i in s['commands']): bad(f"skills {s['repo']}: 없는 명령 번호")
+            line(f"skills {s['repo']}.when", s['when'], 40, facts(s['repo']))
+        if len(ed['talk']) > 3 or any(n not in data['talk'] for n in ed['talk']): bad('talk: 후보에서 셋까지')
+        for n in ed['talk']:
+            if not (ed['repos'].get(n) or {}).get('talk'): bad(f'talk: {n} 의 talk 문장이 없다')
+        if len(ed['small']) > 2 or any(i not in data['small'] for i in ed['small']): bad('small: 후보에서 2개까지')
+        if len(ed['others']) != min(3, len(data['others'])) or any(i not in data['others'] for i in ed['others']): bad('others: 후보에서 셋')
+        for i in [f['id'] for f in data['families']] + ed['small'] + ed['others']:
+            if i not in ed['models']: bad(f'models: {i} 가 없다')
+        for i, m in ed['models'].items():
+            if i not in data['models']: bad(f'models: 자료에 없는 {i}'); continue
+            k = facts(i); line(f'{i}.name', m['name'], 26); line(f'{i}.maker', m['maker'], 14); line(f'{i}.text', m['text'], 80, k)
+            line(f'{i}.why_now', m.get('why_now', ''), 48, k, False); line(f'{i}.talk', m.get('talk', ''), 80, k, False)
+            if m.get('talk') and not (data['models'][i].get('hn') or data['models'][i].get('thread')): bad(f'{i}.talk: 댓글 자료가 없는데 썼다')
+        if len(ed['spaces']) != min(2, len(data['spaces'])): bad('spaces: 둘')
+        for s in ed['spaces']:
+            if s['id'] not in data['spaces']: bad(f"spaces: 자료에 없는 {s['id']}"); continue
+            line('spaces.name', s['name'], 18); line('spaces.text', s['text'], 60, values(json.dumps(data['spaces'][s['id']])))
+        best = sorted(ups, key=lambda i: -ups[i])[:6]
+        if len(ed['papers']) != min(5, len(best)) or any(p['id'] not in best for p in ed['papers']): bad(f'papers: 상위 6편 {best} 가운데 다섯')
+        figs = 0
+        for p in ed['papers']:
+            k = values(sec.get(p['id'], '')); w = f"papers {p['id']}"
+            line(w + '.title', p['title'], 34, k); line(w + '.short', p['short'], 24); line(w + '.text', p['text'], 110, k); f = p.get('figure')
+            if f:
+                figs += 1; line(w + '.figure', f['caption'], 44, k)
+                nums = [r[1] for r in f['rows']] if f['type'] == 'bars' else [f['total'], f['filled']]
+                if f['type'] == 'bars' and not 2 <= len(f['rows']) <= 4: bad(w + '.figure: 막대는 2~4개')
+                if f['type'] == 'dots' and not 0 < f['filled'] <= f['total'] <= 120: bad(w + '.figure: 점은 120개까지')
+                miss = [n for n in nums if not any(abs(abs(n) - v) <= abs(v) * .001 for v in k)]
+                if miss: bad(f'{w}.figure: 초록에 없는 숫자 {miss}')
+        if figs > 2: bad('papers: 그림은 두 편까지')
+        if len(ed['issues']) != 3: bad('issues: 셋')
+        for n, i in enumerate(ed['issues'], 1):
+            if i['label'] not in ('주의', '논쟁', '검증 필요', '소식'): bad(f'issues {n}: label은 주의, 논쟁, 검증 필요, 소식')
+            key = ref_ok(f'issues {n}', i['ref'], ('post', 'thread', 'hn')); k = everything | facts(key) if key else None
+            line(f'issues {n}.title', i['title'], 30, k); line(f'issues {n}.text', i['text'], 140, k)
+    except (KeyError, TypeError, ValueError, IndexError, AttributeError) as e:
+        bad(f'형식이 맞지 않는다: {type(e).__name__} {e}'); return err, {}
+    return err, {'주제별 추천': sums, '전체 추천': total}
+
+
+def main():
+    day = sys.argv[1]; read = lambda f: (ROOT / f).read_text(encoding='utf-8')
+    try: ed = json.loads(read(f'editions/{day}.json'))
+    except FileNotFoundError: sys.exit(f'editions/{day}.json 이 없다')
+    except json.JSONDecodeError as e: sys.exit(f'JSON 문법 오류: {e}')
+    err, note = check(ed, json.loads(read(f'data/{day}.json')), read(f'brief/{day}.md'))
+    if note: print(json.dumps(note, ensure_ascii=False))
+    if err: print(f'고칠 것 {len(err)}건'); print('\n'.join('- ' + e for e in err)); sys.exit(1)
+    print('검사 통과')
+
+
+if __name__ == '__main__':
+    main()

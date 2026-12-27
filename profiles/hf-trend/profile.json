@@ -1,0 +1,15 @@
+{
+  "id": "hf-trend",
+  "name": "Hugging Face Trend (Korean daily)",
+  "display_names": {"ko": "Hugging Face 트렌드"},
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {"id": "summary", "type": "section", "tools": [], "primary": true},
+      {"id": "why_now", "type": "section", "tools": ["history_search"], "optional": true},
+      {"id": "community_discussion", "type": "section", "tools": [], "optional": true}
+    ]
+  }
+}

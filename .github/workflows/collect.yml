@@ -1,0 +1,82 @@
+# 07:10 Claude 예약 작업이 run/start.txt를 올리면 시작한다.
+# 예약 실행은 늦거나 빠질 수 있어 예비로만 둔다. 이미 모은 날은 건너뛴다.
+name: collect
+on:
+  push:
+    branches: [main]
+    paths: [run/start.txt]
+  schedule:
+    - cron: "23 6 * * *"
+      timezone: "Asia/Seoul"
+    - cron: "7 7 * * *"
+      timezone: "Asia/Seoul"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: collect
+jobs:
+  # 남의 코드(Horizon)는 저장소 권한 없이 따로 돌리고 결과 파일만 넘긴다.
+  horizon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with: {repository: Thysrael/Horizon, ref: e7d54db, path: horizon, persist-credentials: false}
+      - run: |
+          curl -sfL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/horizon/config.json" -o config.json
+          pip install -q uv
+          cd horizon && uv sync -q --no-dev && uv run --no-sync python skills/horizon/scripts/horizon_ops.py fetch_items \
+            --horizon-path "$PWD" --runs-root "$RUNNER_TEMP/runs" --params "{\"hours\":48,\"config_path\":\"$GITHUB_WORKSPACE/config.json\",\"sources\":[\"hackernews\",\"reddit\"]}"
+          cp "$RUNNER_TEMP"/runs/*/raw_items.json "$GITHUB_WORKSPACE/raw_items.json"
+      - uses: actions/upload-artifact@v7
+        with: {name: horizon, path: raw_items.json, retention-days: 3}
+  collect:
+    needs: horizon
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions: {contents: write}
+    outputs:
+      day: ${{ steps.day.outputs.day }}
+    steps:
+      - uses: actions/checkout@v7
+        with: {ref: main}
+      - id: day
+        run: echo "day=$(TZ=Asia/Seoul date +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with: {name: horizon, path: /tmp/horizon}
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - name: 모으고 올리기
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DAY: ${{ steps.day.outputs.day }}
+        run: |
+          if [ -f "data/$DAY.json" ] && [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then echo "이미 모았다"; exit 0; fi
+          pip install -q pillow
+          python pipeline/collect.py --horizon /tmp/horizon/raw_items.json
+          ls brief/20*.md | sort | head -n -14 | xargs -r git rm -q   # 근거 자료는 최근 14일치만 둔다
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data brief assets && git commit -qm "$DAY 자료" || exit 0
+          for i in 1 2 3 4; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+  # 07:50까지 한글 원고가 없으면 간이호를 낸다.
+  backup:
+    needs: collect
+    if: needs.collect.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: {contents: read, actions: write}
+    concurrency:
+      group: backup
+      cancel-in-progress: true
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ needs.collect.outputs.day }}
+        run: |
+          left=$(( $(TZ=Asia/Seoul date -d "$DAY 07:50" +%s 2>/dev/null || echo 0) - $(date +%s) ))
+          [ "$left" -gt 0 ] && [ "$left" -lt 6600 ] && sleep "$left"
+          if gh api "repos/$GITHUB_REPOSITORY/contents/editions/$DAY.json" >/dev/null 2>&1; then echo "원고가 있다"; exit 0; fi
+          gh workflow run publish.yml -R "$GITHUB_REPOSITORY" -f simple="$DAY"

@@ -1,0 +1,36 @@
+# AI 데일리 트렌드
+
+GitHub의 인기 저장소와 AI 스킬, Hugging Face의 인기 모델과 논문과 이슈를 매일 아침 8시에 한 장으로 내는 한국어 매거진.
+
+## 매일 일어나는 일
+
+1. 07:10 Claude 예약 작업이 시작되고 `run/start.txt`를 올려 수집을 깨운다.
+2. `collect` 워크플로가 GitHub, Hugging Face, Hacker News를 모아 `data/`와 `brief/`에 저장한다.
+3. Claude가 `EDITOR.md`에 따라 `editions/<날짜>.json`을 쓰고, 검사를 통과하면 올린다.
+4. `publish` 워크플로가 지면을 만들어 GitHub Pages에 올리고 08:00에 Discord와 메일로 알린다.
+5. 07:50까지 원고가 없으면 숫자 위주의 간이호가 나간다.
+
+## 자주 쓰는 일
+
+| 하고 싶은 일 | 방법 |
+|---|---|
+| 지금 다시 모으기 | Actions > collect > Run workflow |
+| 간이호 내기 | Actions > publish > Run workflow 에 날짜 입력 |
+| 알림 켜고 끄기 | Settings > Secrets and variables > Actions > Variables에서 `NOTIFY`를 `on`으로 두면 켜지고, 지우면 꺼진다 |
+| 알림 시각 바꾸기 | `.github/workflows/publish.yml`의 `--at 08:00` |
+| 글의 기준 바꾸기 | `EDITOR.md`, `profiles/` |
+| 모양 바꾸기 | `pipeline/style.css` (지난 호까지 한꺼번에 바뀐다) |
+| 잠시 멈추기 | claude.ai/code/routines 에서 작업을 끄고, Actions에서 collect를 끈다 |
+
+## 내 컴퓨터에서 확인하기
+
+```bash
+python3 pipeline/collect.py && python3 pipeline/render.py --simple $(date +%F) && python3 -m http.server -d site 8000
+```
+
+테스트: `python3 -m unittest tests.test_pipeline`
+
+## 바탕이 된 것
+
+- 수집의 Hacker News 부분과 편집 기준(점수표, 왜 지금, 커뮤니티 의견, 근거 규칙)은 [Horizon](https://github.com/Thysrael/Horizon)(MIT)을 쓰고 고쳐 만들었다.
+- 제목 글꼴은 Hahmlet(SIL OFL, `assets/Hahmlet-OFL.txt`), 본문 글꼴은 Pretendard(SIL OFL)다.

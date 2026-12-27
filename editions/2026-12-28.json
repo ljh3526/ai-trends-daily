@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-28",
+  "cover": {
+    "github": {"headline": ["바깥을", "읽는", "에이전트"], "why": "웹, 메신저, 프로그램 속을 에이전트가 읽게 하는 도구가 함께 올랐다."},
+    "hf": {"headline": ["노트북", "맞춤", "압축 모델"], "why": "큰 모델을 몇 GB로 줄여 개인 컴퓨터에서 돌리려는 시도가 이어진다."}
+  },
+  "picks": [
+    {"kind": "try", "ref": "repo:opendatalab/MinerU", "name": "MinerU", "text": "PDF와 오피스 문서를 AI가 읽기 좋은 마크다운·JSON으로 바꿔 준다.", "score": 8},
+    {"kind": "get", "ref": "model:FermionResearch/Neutrino-2", "name": "Neutrino-2", "text": "260억 파라미터 추론 모델을 4.8GB로 줄였다. 16GB 맥북 에어에서 돈다고 밝혔다.", "score": 8.5},
+    {"kind": "care", "ref": "thread:mistralai/NemoChonk-Nano-95B-A7B-Preview#71", "name": "Mistral 5 Nano 반복", "text": "생각 단계에서 같은 말을 끝없이 되풀이한다는 사용자 보고가 여럿 나왔다.", "score": 7}
+  ],
+  "repos": {
+    "ccch1mneyyy/dsh-Go": {"kind": "조종 앱", "ai": true, "text": "폰에서 여러 코딩 에이전트를 직접 돌리거나 내 컴퓨터의 에이전트를 원격으로 부린다.", "why_now": "", "talk": ""},
+    "Panniantong/Agent-Reach": {"kind": "도구", "ai": true, "text": "에이전트가 트위터, 레딧, 유튜브, 깃허브 글을 명령줄 도구 하나로 읽고 검색하게 해 준다.", "why_now": "유튜브 자막은 사람이 쓴 것과 원어 자막을 먼저 가져온다.", "talk": ""},
+    "Thysrael/Horizon": {"kind": "자동화", "ai": true, "text": "흩어진 소식을 모아 거르고 중복을 없앤 뒤 영어·중국어 일일 브리핑을 만들어 준다.", "why_now": "새 2.0판부터 분야마다 평가와 요약 방식을 따로 정할 수 있다.", "talk": ""},
+    "HeyPuter/everything": {"kind": "앱 모음", "ai": false, "text": "오피스, 슬랙, 포토샵 같은 유료 프로그램의 공개 대체품을 한 저장소에서 새로 만든다.", "why_now": "", "talk": ""},
+    "kalil0321/reverse-api-engineer": {"kind": "도구", "ai": true, "text": "웹사이트를 둘러보면 그 사이트가 쓰는 API를 찾아 호출 코드로 만들고 동작까지 확인한다.", "why_now": "민감한 기록은 값을 가린 뒤 내 컴퓨터의 모델로만 처리할 수 있다.", "talk": ""},
+    "nextlevelbuilder/ui-ux-pro-max-skill": {"kind": "스킬", "ai": true, "text": "에이전트가 화면을 만들 때 참고할 디자인 지식과 디자인 체계 생성 기능을 더해 준다.", "why_now": "", "talk": ""},
+    "thisnick/agent-wechat": {"kind": "도구", "ai": true, "text": "공식 앱 없이 위챗을 데스크톱, 명령줄, API로 쓰고 AI 에이전트에도 맡길 수 있다.", "why_now": "위챗 ClawBot 대화에 글, 사진, 파일을 보낼 수 있게 됐다.", "talk": ""},
+    "morluto/rea": {"kind": "도구", "ai": true, "text": "앱이나 게임, 웹사이트의 기능이 어떻게 돌아가는지 에이전트가 뜯어보고 근거를 보여 준다.", "why_now": "", "talk": ""},
+    "opendatalab/MinerU": {"kind": "도구", "ai": true, "text": "복잡한 PDF, 이미지, 오피스 문서를 AI가 읽을 수 있는 마크다운과 JSON으로 바꾼다.", "why_now": "표와 그림을 설명글, 각주까지 묶어 원문 위치를 짚어 준다.", "talk": ""},
+    "affaan-m/ECC": {"kind": "설정 모음", "ai": true, "text": "Claude Code, Codex 같은 도구에 스킬, 기억, 보안 점검을 한꺼번에 얹어 준다.", "why_now": "", "talk": ""},
+    "stablyai/orca": {"kind": "조종 앱", "ai": true, "text": "내 구독으로 Claude Code, Codex 등 여러 에이전트를 함께 돌리고 폰에서도 살핀다.", "why_now": "작업 화면에서 깃허브 이슈나 PR을 바로 에이전트에게 맡길 수 있다.", "talk": ""},
+    "walidboulanouar/freefall": {"kind": "조종 앱", "ai": true, "text": "말로 시키면 화면을 보며 대신 클릭하는 음성 에이전트다. 원하는 모델을 골라 쓴다.", "why_now": "일부 동작에서 빠졌던 실행 전 확인 절차를 채운 안전 수정판이 나왔다.", "talk": ""},
+    "wrong-nebula/sculta": {"kind": "도구", "ai": true, "text": "에이전트가 블렌더 없이 명령줄이나 MCP로 3D 모델을 만들고 미리 볼 수 있는 작은 엔진이다.", "why_now": "미리보기 화면에 금속 질감 반사와 바닥 그림자가 더해졌다.", "talk": ""},
+    "Ray-lea/Argus": {"kind": "PC 도구", "ai": false, "text": "윈도우 기본 작업 관리자 대신 쓰는 프로그램이다. 지난 시점의 바쁜 프로세스도 되짚는다.", "why_now": "실행 파일의 디지털 서명을 확인해 서명이 없거나 잘못되면 표시한다.", "talk": ""},
+    "CyberTofue/Superintelligence-1": {"kind": "작은 모델", "ai": true, "text": "7290만 파라미터짜리 작은 추론 모델이다. 수학·과학 문제에서 훨씬 큰 모델을 앞선다고 밝혔다.", "why_now": "여러 번 주고받는 대화와 추론을 다듬은 1.1판이 나왔다.", "talk": "작은 추론 핵심에 필요한 정보를 찾아 붙이는 방식에 기대를 거는 쪽과 어디에 쓰냐고 묻는 쪽이 갈린다."},
+    "daedlock/hyperbox": {"kind": "메일 앱", "ai": false, "text": "여러 메일 계정을 한 창에서 빠르게 여는 메일 프로그램이다. 메일은 내 컴퓨터에 저장된다.", "why_now": "", "talk": "사용 기록을 보내는 분석 도구가 기본으로 켜져 있는데 눈에 띄게 알리지 않는다는 지적이 나왔다."}
+  },
+  "skills": [
+    {"repo": "alibaba/open-code-review", "when": "커밋 전에 바뀐 코드를 줄 단위로 검토받을 때", "commands": [0]},
+    {"repo": "nextlevelbuilder/ui-ux-pro-max-skill", "when": "화면 디자인이 밋밋해 기준이 필요할 때", "commands": [0, 1]},
+    {"repo": "0x0funky/agent-sprite-forge", "when": "2D 게임 캐릭터와 맵을 만들 때", "commands": [0, 1]},
+    {"repo": "Leonxlnx/cinetic", "when": "출시 영상이나 기능 소개 영상을 만들 때", "commands": [0]}
+  ],
+  "talk": ["CyberTofue/Superintelligence-1", "daedlock/hyperbox"],
+  "models": {
+    "meta-models/Muse-Glimmer-1.5-30B": {"name": "Muse Glimmer 1.5", "maker": "Meta", "text": "코딩과 여러 단계 작업에 맞춘 300억 파라미터 모델로, 개인 컴퓨터에서 돌리기를 염두에 뒀다.", "why_now": "", "talk": ""},
+    "Qwen/Qwen4-35B-A3B": {"name": "Qwen4 35B", "maker": "Qwen", "text": "글과 이미지를 읽는 모델이다. 효율적인 추론을 노린 Qwen4 구조라 직접 띄워 쓰기 좋다고 밝혔다.", "why_now": "", "talk": "사용 후기에는 새 35B도 이전 27B만큼 생각을 지나치게 길게 한다는 의견이 있다."},
+    "mistralai/NemoChonk-Nano-95B-A7B-Preview": {"name": "Mistral 5 Nano 미리보기", "maker": "Mistral", "text": "전체 952억 중 67억 파라미터만 써서 GPU 한 장으로 돌리고, 100만 토큰까지 읽는다고 밝혔다.", "why_now": "", "talk": "생각 단계에서 반복에 빠진다는 보고가 있고, 양자화 파일이나 설정 탓이라는 의견도 있다."},
+    "deepseek-ai/DeepSeek-V4.1-Flash-1214": {"name": "DeepSeek V4.1 Flash", "maker": "DeepSeek", "text": "몇 배 큰 공개 모델과 맞먹지만 선두 비공개 모델에는 아직 못 미친다고 밝혔다.", "why_now": "", "talk": "M5 Ultra 맥 두 대를 묶어 원본 가중치를 그대로 돌렸다는 사용자가 나왔다."},
+    "zai-org/GLM-5.4": {"name": "GLM-5.4", "maker": "Z.ai", "text": "코딩을 바탕으로 더 넓은 일을 푸는 대형 모델이다. 2~3조 파라미터급 성능이라고 밝혔다.", "why_now": "가중치가 공개돼 직접 내려받아 돌릴 수 있게 됐다.", "talk": "기대에 못 미치고 순위표가 체감과 다르다는 의견, 집에서 돌리기엔 장비가 너무 비싸다는 말이 있다."},
+    "thinkingmachines/Inkling-2-Mini": {"name": "Inkling 2 Mini", "maker": "Thinking Machines", "text": "글과 이미지를 받아 글로 답하는 범용 모델이다. 고쳐 학습시켜 제품에 넣을 수 있게 공개했다.", "why_now": "", "talk": ""},
+    "FermionResearch/Neutrino-2": {"name": "Neutrino-2", "maker": "Fermion Research", "text": "4.8GB로 줄이고도 아홉 시험에서 원래 공개판 정확도의 98.8%를 지켰다고 밝혔다.", "why_now": "12월 23일 공개돼 Hacker News에서 큰 토론이 붙었다.", "talk": "노트북용으로 반기는 반응과, 대기업 사용을 막는 라이선스라 공개 모델로 보기 어렵다는 의견이 있다."},
+    "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF": {"name": "Muse Glimmer Ora 압축판", "maker": "oracomputing", "text": "Muse Glimmer 1.5를 llama.cpp용 8.9GB로 줄였다. 원본 정확도의 98.9%를 지켰다고 밝혔다.", "why_now": "12월 22일 공개된 압축판이다.", "talk": ""},
+    "TelegramMessenger/TinyASR": {"name": "TinyASR", "maker": "Telegram", "text": "75개 언어 음성을 글로 받아쓴다. 모델 하나가 30~38MiB라 폰과 브라우저에서도 돈다.", "why_now": "", "talk": ""},
+    "apple/FLiTo": {"name": "FLiTo", "maker": "Apple", "text": "사진 한 장으로 3D를 만든다. M5 Max 맥북에서 3.2초 걸린다고 밝혔다.", "why_now": "", "talk": ""},
+    "facebook/ActionMeshV2": {"name": "ActionMeshV2", "maker": "Meta", "text": "3D 모델이 영상 속 움직임을 따라 하게 만든다. 긴 영상에도 쓸 수 있고 NVIDIA GPU가 필요하다.", "why_now": "", "talk": ""}
+  },
+  "small": ["FermionResearch/Neutrino-2", "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF"],
+  "others": ["TelegramMessenger/TinyASR", "apple/FLiTo", "facebook/ActionMeshV2"],
+  "spaces": [
+    {"id": "OpenEvals/local-llm-leaderboard", "name": "로컬 모델 성적표", "text": "공개 모델의 압축판과 개조판이 에이전트 시험에서 낸 점수를 비교한다."},
+    {"id": "harness-hub/harness-leaderboard", "name": "에이전트 도구 성적표", "text": "내가 쓰는 모델에 어떤 코딩 에이전트 도구가 맞는지 견줘 본다."}
+  ],
+  "papers": [
+    {"id": "2612.36899", "title": "내 기기와 클라우드를 섞으면 요금이 준다", "short": "WorkX", "text": "턴마다 모델을 골라 쓰자 클라우드 토큰이 42.61%, 추정 요금이 38.05% 줄었다. 대신 종합 점수는 95.53에서 86.44로 내려갔다.", "figure": {"type": "bars", "caption": "모의 대화 9건의 종합 점수", "rows": [["클라우드만", 95.53, "95.53"], ["섞어 쓰기", 86.44, "86.44"]]}},
+    {"id": "2612.39625", "title": "작은 에이전트도 능력과 안전을 함께", "short": "Agent-Venus", "text": "실패를 되먹여 학습 환경을 고치고 권한 경계를 가르쳤다. 큰 쪽 모델은 능력 시험 20개 중 18개에서 비교 대상을 모두 앞섰다고 밝혔다.", "figure": {"type": "dots", "caption": "능력 시험 20개 중 비교 대상을 앞선 수", "total": 20, "filled": 18}},
+    {"id": "2612.37744", "title": "모델 하나를 메모리에 맞춰 골라 쓴다", "short": "Nested-MoE", "text": "전문가 조합 모델에서 덜 중요한 부분을 차례로 떼어 냈다. Qwen3.5-35B는 절반 용량에서 메모리를 45.9% 덜 쓰고 원래 정확도의 97.1%를 지켰다.", "figure": null},
+    {"id": "2612.37079", "title": "로봇 동작을 한 번의 계산으로 만든다", "short": "OneFlow", "text": "여러 번 반복해야 하는 동작 생성을 다음 동작들과 겹쳐 동시에 처리했다. 가상 실험에서 여러 단계를 거친 방식과 같거나 더 나은 성과를 냈다고 밝혔다.", "figure": null},
+    {"id": "2612.35112", "title": "의료 에이전트 도구를 스스로 고친다", "short": "med-e1", "text": "작업 기록을 읽고 임상 절차와 참고 자료 도구를 고친 뒤 시험을 통과해야 남겼다. 의료 평가 세 가지에서 플러그인 없는 에이전트보다 꾸준히 나았다.", "figure": null}
+  ],
+  "topics": [
+    {"name": "가벼운 실행", "ids": ["2612.36899", "2612.37744", "2612.40502", "2612.38977"]},
+    {"name": "스스로 개선", "ids": ["2612.35112", "2612.39353", "2612.31967", "2612.41450"]},
+    {"name": "에이전트 평가·안전", "ids": ["2612.39625", "2612.39766", "2612.41291", "2612.18102", "2612.35410", "2612.20556"]},
+    {"name": "실시간 조작·대화", "ids": ["2612.37079", "2612.35593", "2612.38500", "2612.37438"]},
+    {"name": "3D·영상", "ids": ["2612.39578", "2612.41443", "2612.35523", "2612.29558", "2612.35478", "2612.38632"]},
+    {"name": "그 밖", "ids": ["2612.41432"]}
+  ],
+  "issues": [
+    {"label": "주의", "ref": "thread:mistralai/NemoChonk-Nano-95B-A7B-Preview#71", "title": "Mistral 5 Nano, 생각이 맴돈다는 보고", "text": "같은 계획을 멈출 때까지 되풀이한다는 사용자 글이다. 다른 모델에서 쓰던 설정과 KV 캐시 형식을 확인하라는 조언이 있지만, 권장값으로도 겪었다는 사람이 있다."},
+    {"label": "검증 필요", "ref": "post:/posts/SeaWolf-AI/870342300947100", "title": "CPU 서버가 H200 8장을 이겼다는 주장", "text": "SeaWolf-AI는 역전파 없는 구조 EGNIUM이 CPU 서버 한 대로 더 빠르고 높은 점수를 냈다고 밝혔다. 상금 대회를 알리는 글에 실린 자체 수치라 외부 확인을 기다리는 편이 좋다."},
+    {"label": "소식", "ref": "post:/posts/Enderchef/730316182330183", "title": "소비자용 GPU로 나흘 학습한 작은 모델", "text": "Enderchef가 145M 파라미터 모델 TinyNX를 공개했다. 비슷한 크기 모델들을 앞선다고 밝혔지만 원점수는 Boris-2가 더 높다. 자동완성 같은 용도라면 모델 설명을 살펴보자."}
+  ]
+}

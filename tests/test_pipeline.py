@@ -93,7 +93,7 @@ class Newsroom(unittest.TestCase):
     def save(self, m): self.git(self.work, 'add', '-A'); self.git(self.work, 'commit', '-q', '-m', m); self.git(self.work, 'push', '-q', 'origin', 'HEAD:main')
     def start(self): return subprocess.run([sys.executable, 'pipeline/newsroom.py', 'start'], cwd=self.work, env=self.env, capture_output=True, text=True, timeout=30)
     def test_start_from_other_branch(self):
-        self.git(self.work, 'checkout', '-q', '-b', 'claude/some-branch'); r = self.start(); self.assertEqual(r.returncode, 0, r.stderr); self.assertIn(f'쓸 파일: editions/{self.day}.json', r.stdout)
+        self.git(self.work, 'checkout', '-q', '-b', 'claude/some-branch'); r = self.start(); self.assertEqual(r.returncode, 0, r.stderr); self.assertIn(f'쓸 파일: {self.work.resolve()}/editions/{self.day}.json', r.stdout)
         self.assertEqual(self.git(self.origin, 'log', '-1', '--format=%s', 'main').strip(), f'{self.day} 시작'); self.assertEqual(self.git(self.origin, 'branch', '--format=%(refname:short)').split(), ['main'])
     def test_existing_edition_is_kept(self):
         (self.work / 'editions').mkdir(); (self.work / f'editions/{self.day}.json').write_text('{"keep": 1}'); self.save('edition')

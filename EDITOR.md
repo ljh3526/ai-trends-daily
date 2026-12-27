@@ -5,7 +5,7 @@
 ## 순서
 
 1. `python3 pipeline/newsroom.py start` 를 제한 시간 10분으로 실행한다. 오늘 자료가 준비되면 날짜와 파일 경로가 나온다. 원고가 이미 있다고 나오면 아무것도 바꾸지 않고 끝낸다.
-2. `profiles/github-trend/analysis.md`, `profiles/github-trend/enrichment.md`, `profiles/hf-trend/analysis.md`, `profiles/hf-trend/enrichment.md`, `brief/<날짜>.md` 다섯 파일을 한 번의 응답에서 동시에 읽는다. `data/`는 읽지 않아도 된다.
+2. `profiles/github-trend/analysis.md`, `profiles/github-trend/enrichment.md`, `profiles/hf-trend/analysis.md`, `profiles/hf-trend/enrichment.md`, `brief/<날짜>.md` 다섯 파일을 한 번의 응답에서 동시에 읽는다. 폴더 이름은 1번에서 나온 것을 그대로 옮긴다. `data/`는 읽지 않아도 된다.
 3. `editions/<날짜>.json` 을 아래 형식으로 파일 쓰기 도구로 한 번에 쓴다. 보조 스크립트를 만들지 않는다. 글자 수 제한은 쓰면서 지킨다.
 4. `python3 pipeline/newsroom.py submit` 을 실행한다. 검사를 통과하면 main 브랜치에 올라가고 발행이 시작된다. 오류가 나오면 그 항목만 고쳐서 다시 실행한다.
 

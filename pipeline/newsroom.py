@@ -39,7 +39,7 @@ def start():
             time.sleep(20); git('pull', '-q', '--rebase', 'origin', 'main', ok=True)
             if ready(): break
         else: sys.exit('9분 안에 자료가 오지 않았다. GitHub Actions의 collect 실행 기록을 확인해야 한다.')
-    print(f'오늘은 {DAY}\n근거 자료: brief/{DAY}.md\n쓸 파일: editions/{DAY}.json')
+    print(f'오늘은 {DAY}\n저장소 폴더: {ROOT}\n근거 자료: {ROOT}/brief/{DAY}.md\n쓸 파일: {ROOT}/editions/{DAY}.json')
 
 
 def submit():

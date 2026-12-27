@@ -47,6 +47,9 @@ class Check(unittest.TestCase):
     def test_topics_cover_all(self): self.ed['topics'][0]['ids'] = PAPERS[:1]; self.assertIn('빠진 논문', self.errors())
     def test_figure_number(self): self.ed['papers'][0]['figure']['rows'][0][1] = 9.9; self.assertIn('초록에 없는 숫자', self.errors())
     def test_talk_needs_comments(self): self.ed['repos'][TOP[4]]['talk'] = '좋다는 평이 많다.'; self.assertIn('댓글 자료가 없는데', self.errors())
+    def test_no_repeats(self):
+        self.data['past'] = {'picks': [self.ed['picks'][0]['ref']], 'issues': [self.ed['issues'][0]['ref']]}; self.data['papers_pick'] = PAPERS[1:8]; got = self.errors()
+        for want in ('최근 다섯 호에서 이미 고른', '지난 호에 이미 실은', '해설 후보'): self.assertIn(want, got)
     def test_broken_shape(self): self.ed.pop('cover'); self.assertIn('형식이 맞지 않는다', self.errors())
 
 
@@ -60,6 +63,8 @@ class Collect(unittest.TestCase):
         try: rows, pages = collect.trending('daily', [])
         finally: collect.text = old
         self.assertEqual((rows['a/b'], pages), ({'gain': 1234, 'total': 12345, 'desc': 'Fast & small'}, 1))
+    def test_shown_papers_step_aside(self):
+        ids = [str(i) for i in range(12)]; self.assertEqual(collect.fresh_first(ids, {'0', '1'}), ids[2:9]); self.assertEqual(collect.fresh_first(ids[:6], set(ids[:4])), ['4', '5', '0', '1', '2'])
     def test_model_words(self): self.assertEqual(collect.key_words('Qwen/Qwen4-35B-A3B'), ['Qwen4']); self.assertEqual(collect.squash('Qwen 4 is out'), 'qwen4isout')
 
 

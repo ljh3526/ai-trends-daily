@@ -44,7 +44,7 @@ def spec(m):
 
 def simple_edition(d):
     """원고 없이도 호가 나오게 원문 소개를 그대로 쓴다."""
-    names = list(dict.fromkeys(d['top'] + [n for n, _ in d['month']])); best = sorted(d['papers'], key=lambda i: -d['papers'][i]['up'])[:5]
+    names = list(dict.fromkeys(d['top'] + [n for n, _ in d['month']])); best = (d.get('papers_pick') or sorted(d['papers'], key=lambda i: -d['papers'][i]['up']))[:5]
     cut = lambda s, n: s if len(s) <= n else s[:n - 1].rsplit(' ', 1)[0] + '…'
     return {'date': d['date'], 'simple': True,
             'cover': {'github': {'headline': ['오늘', '뜬', '저장소'], 'why': '한글 원고가 늦어져 숫자와 원문 소개로 먼저 낸다.'}, 'hf': {'headline': ['오늘', '뜬', '모델'], 'why': '한글 원고가 준비되면 같은 주소에서 바뀐다.'}},
@@ -158,6 +158,8 @@ class Page:
         title = f'추천의 {part}%가 ‘{first["n"]}’에 몰렸다' if part >= 25 else f'가장 많이 추천받은 주제는 ‘{first["n"]}’' if first else '추천을 많이 받은 논문'
         days = [day_ko(x, False) for x in self.d['papers_days'] if x]; span = f'{days[0]}~{days[-1]}' if len(days) > 1 else (days or [''])[0]
         note = f'주말에는 새 논문이 올라오지 않아 이번 주({span}) 인기 {len(self.d["papers"])}편을 모았다.' if self.d['papers_mode'] == 'weekly' else f'{span}에 소개된 {len(self.d["papers"])}편을 주제로 나눠 추천 수를 더했다.'
+        cand = self.d.get('papers_pick') or []
+        if cand and any(i not in cand for i in sorted(self.d['papers'], key=lambda i: -up(i))[:5]): note += ' 지난 호에 실은 논문은 아래 목록에서 뺐다.'
         topics = ''.join(f'<li{" class=lead" if k == 0 else ""}><span>{E(r["n"])} <small>{r["c"]}편</small></span><div class="line"><i style="--p:{r["u"] / top:.3f}"></i><b>{r["u"]}</b></div></li>' for k, r in enumerate(rows))
         lst = ''.join(self.paper(p, up(p['id'])) for p in sorted(e['papers'], key=lambda p: -up(p['id'])))
         return f'<div class="topic"><p class="lab">Hugging Face 논문</p><h2>{E(title)}</h2><p class="note">{note}</p><ol class="topics">{topics}</ol></div><ol class="plist">{lst}</ol>'

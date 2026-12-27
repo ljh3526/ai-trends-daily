@@ -177,6 +177,16 @@ def thread(mid, num):
     return [f"{(e.get('author') or {}).get('name')}: " + strip(((e.get('data') or {}).get('latest') or {}).get('raw', ''))[:330] for e in d.get('events', []) if e.get('type') == 'comment'][:7]
 
 
+def past_editions(today, n=7):
+    return [json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT / 'editions').glob('20*.json')) if p.stem < today.isoformat()][-n:]
+
+
+def fresh_first(ids, shown, want=7, least=5):
+    """지난 호에 실은 논문은 빼고 고른다. 새것이 모자라면 실었던 것으로 채운다."""
+    pick = [i for i in ids if i not in shown][:want]
+    return pick + [i for i in ids if i not in pick][:max(0, least - len(pick))]
+
+
 def papers_for(today):
     """가장 최근에 새 논문이 올라온 날의 목록. 일요일과 월요일은 주간 베스트."""
     if today.weekday() in (6, 0):
@@ -269,6 +279,8 @@ def main():
     picked = list(dict.fromkeys(roots + small + others)); cards = dict(zip(picked, pool(lambda i: safe('card ' + i, text, f'{HF}/{i}/raw/main/README.md', default=''), picked)))
 
     mode, rows = f_papers.result(); rows.sort(key=lambda r: -r['paper'].get('upvotes', 0)); rows = rows[:50]
+    before = past_editions(today); called = {i: m for e in before for i, m in e.get('models', {}).items()}
+    pick = fresh_first([r['paper']['id'] for r in rows], {x['id'] for e in before for x in e.get('papers', [])})
     threads = {}
     for i, d in zip(roots, pool(lambda i: safe('threads ' + i, jget, f'{HF}/api/models/{i}/discussions', default={}), roots)):
         fresh = [t for t in (d or {}).get('discussions', []) if not t.get('isPullRequest') and (today - dt.date.fromisoformat(t['createdAt'][:10])).days <= 9]
@@ -322,6 +334,7 @@ def main():
         'families': [{'id': r, 'total': round(sum(m['trendingScore'] for m in ms)), 'own': round(ids[r]['trendingScore']) if r in ids else 0, 'variants': len(ms) - (r in ids)} for r, ms in fam[:6]],
         'small': small, 'others': others,
         'models': {i: {**detail.get(i, {}), 'score': round(ids[i]['trendingScore']) if i in ids else None, 'rank': next((k for k, m in enumerate(models, 1) if m['id'] == i), None), 'task': (ids.get(i) or {}).get('pipeline_tag'), 'hn': about.get(i), 'thread': next((k for k in sorted(threads, key=lambda k: -threads[k].get('numComments', 0)) if k.split('#')[0] == i and threads[k].get('numComments', 0) >= 5), None)} for i in picked},
+        'papers_pick': pick, 'past': {'issues': sorted({i['ref'] for e in before for i in e.get('issues', [])}), 'picks': sorted({x['ref'] for e in before[-5:] for x in e.get('picks', [])})},
         'papers_mode': mode, 'papers_days': sorted({(r['paper'].get('submittedOnDailyAt') or '')[:10] for r in rows}), 'papers': {r['paper']['id']: {'title': r['paper']['title'], 'up': r['paper'].get('upvotes', 0)} for r in rows},
         'spaces': {s['id']: {'score': round(s.get('trendingScore') or 0), 'about': (s.get('cardData') or {}).get('short_description') or (s.get('cardData') or {}).get('title') or ''} for s in (f_spaces.result() or []) if not AVOID.search(s['id'] + str(s.get('cardData')))},
         'posts': {p['url']: {'who': p['author'].get('name'), 'react': react(p), 'comments': p.get('numComments', 0), 'date': p['publishedAt'][:10]} for p in posts},
@@ -353,7 +366,7 @@ def main():
     say('\n## 이번 달 누적 5'); [show_repo(n, 500) if n not in top + skills else say(f'\n### {n} (위에 있음)') for n, _ in month7]
     say('\n## 토론이 뜨거운 저장소 후보 (2~3개 고르기)'); [show_repo(n, 700) for n in talk]
     def show_model(i, limit):
-        m = data['models'][i]; say(f"\n### {i}\n- 점수 {m['score']}, 100위 중 {m['rank']}위, {m['task']}, 공개 {m.get('created')}, 파일 {m.get('weights_gb')}GB, 4비트 {m.get('q4_gb') or '?'}GB, 원본 {m.get('orig_gb') or '?'}GB, 라이선스 {m.get('license') or '?'}")
+        m = data['models'][i]; was = f"\n- 지난 호에서 쓴 이름: {called[i]['name']} ({called[i]['maker']})" if i in called else ''; say(f"\n### {i}\n- 점수 {m['score']}, 100위 중 {m['rank']}위, {m['task']}, 공개 {m.get('created')}, 파일 {m.get('weights_gb')}GB, 4비트 {m.get('q4_gb') or '?'}GB, 원본 {m.get('orig_gb') or '?'}GB, 라이선스 {m.get('license') or '?'}{was}")
         hn_line(m['hn'])
         if m['thread']: say(f"- Hugging Face 토론 thread:{m['thread']} (발췌는 이슈 후보에 있다)")
         say(f'<source id="card">{plain(cards.get(i), limit) or "카드 비공개"}</source>')
@@ -362,17 +375,16 @@ def main():
     say('\n## 작은 모델 후보 (2개까지)'); [show_model(i, 900) for i in small]
     say('\n## 글 이외 모델 후보 (3개 고르기)'); [show_model(i, 600) for i in others]
     say('\n## Spaces 후보 (2개 고르기)'); [say(f"- {k}: 점수 {v['score']}, {v['about']}") for k, v in list(data['spaces'].items())[:8]]
-    say(f"\n## 논문 ({'주간 베스트' if mode == 'weekly' else ', '.join(data['papers_days'])}) — 상위 5편은 해설, 나머지는 제목으로 주제 분류만")
-    for k, r in enumerate(rows):
-        p = r['paper']; say(f"\n### {p['id']} 추천 {p.get('upvotes', 0)}: {p['title']}\n<source id=\"abstract\">{strip(p.get('summary'))[:1500]}</source>" if k < 6 else f"- {p['id']} ({p.get('upvotes', 0)}) {p['title'][:120]}")
+    say(f"\n## 논문 ({'주간 베스트' if mode == 'weekly' else ', '.join(data['papers_days'])}) — 초록이 있는 {len(pick)}편이 해설 후보, 나머지는 제목으로 주제 분류만")
+    for r in sorted(rows, key=lambda r: r['paper']['id'] not in pick):
+        p = r['paper']; say(f"\n### {p['id']} 추천 {p.get('upvotes', 0)}: {p['title']}\n<source id=\"abstract\">{strip(p.get('summary'))[:1500]}</source>" if p['id'] in pick else f"- {p['id']} ({p.get('upvotes', 0)}) {p['title'][:120]}")
     say('\n## 이슈 후보 (3개 고르기)')
     for p in posts: say(f"\n### post:{p['url']}\n- {p['author'].get('name')}, {p['publishedAt'][:10]}, 반응 {react(p)}, 댓글 {p.get('numComments', 0)}\n<source id=\"post\">{strip(p['rawContent'])[:1100]}</source>")
     for k, t in threads.items(): say(f"\n### thread:{k}\n- {t['createdAt'][:10]}, 「{t['title'][:140]}」 댓글 {t.get('numComments')}, 반응 {t.get('numReactionUsers')}\n<source id=\"thread\">{' ‖ '.join(talks.get(k) or [])[:1500]}</source>")
     for s in hot: say(f'\n### hn:{s}'); hn_line(s)
     past = []
-    for p in sorted((ROOT / 'editions').glob('20*.json'))[-7:]:
-        if p.stem < today.isoformat(): e = json.loads(p.read_text()); past.append(f"- {p.stem}: 표지 {' '.join(e['cover']['github']['headline'])} / {' '.join(e['cover']['hf']['headline'])}. 이슈 {', '.join(i['ref'] for i in e.get('issues', []))}. 논문 {', '.join(x['id'] for x in e.get('papers', []))}")
-    say('\n## 지난 호 (같은 이슈와 논문을 되풀이하지 않는다)\n' + ('\n'.join(past) or '- 첫 호'))
+    for e in before: past.append(f"- {e['date']}: 표지 {' '.join(e['cover']['github']['headline'])} / {' '.join(e['cover']['hf']['headline'])}. 고른 것 {', '.join(x['ref'] for x in e.get('picks', []))}. 이슈 {', '.join(i['ref'] for i in e.get('issues', []))}. 논문 {', '.join(x['id'] for x in e.get('papers', []))}")
+    say('\n## 지난 호 (여기 나온 이슈와 논문, 최근 다섯 호에서 고른 것은 다시 쓰지 않는다)\n' + ('\n'.join(past) or '- 첫 호'))
     for folder, name, body in (('data', f'{today}.json', json.dumps(data, ensure_ascii=False, indent=1)), ('brief', f'{today}.md', '\n'.join(b))):
         (ROOT / folder).mkdir(exist_ok=True); (ROOT / folder / name).write_text(body, encoding='utf-8')
     print(f"{today}: 저장소 {len(day)}개({pages}쪽), 모델 {len(models)}개, 논문 {len(rows)}편({mode}), HN {len(used)}건 연결, Horizon {horizon_n}건, 근거 {sum(map(len, b)):,}자, 경고 {len(warnings)}건, {time.time() - started:.0f}초")

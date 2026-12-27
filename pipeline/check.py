@@ -38,7 +38,7 @@ def sections(brief):
 
 def check(ed, data, brief):
     err = []; bad = err.append; sec = sections(brief); everything = values(brief) | values(json.dumps(data))
-    ups = {i: p['up'] for i, p in data['papers'].items()}
+    ups = {i: p['up'] for i, p in data['papers'].items()}; past = data.get('past') or {}
 
     def line(where, text, limit, known=None, need=True):
         if not isinstance(text, str): return bad(f'{where}: 글이 아니다')
@@ -83,6 +83,7 @@ def check(ed, data, brief):
         if kinds[:2] != ['try', 'get'] or len(kinds) != 3 or kinds[2] not in ('care', 'know'): bad('picks: try, get, care(또는 know) 순서로 셋')
         for p in ed['picks']:
             key = ref_ok(f"picks.{p['kind']}", p['ref'], refs)
+            if p['ref'] in past.get('picks', []): bad(f"picks.{p['kind']}: 최근 다섯 호에서 이미 고른 {p['ref']}")
             line(f"picks.{p['kind']}.name", p['name'], 24); line(f"picks.{p['kind']}.text", p['text'], 70, everything | facts(key) if key else None)
         need = data['top'] + [n for n, _ in data['month']] + ed['talk']
         for n in need:
@@ -108,15 +109,15 @@ def check(ed, data, brief):
             if i not in ed['models']: bad(f'models: {i} 가 없다')
         for i, m in ed['models'].items():
             if i not in data['models']: bad(f'models: 자료에 없는 {i}'); continue
-            k = facts(i); line(f'{i}.name', m['name'], 26); line(f'{i}.maker', m['maker'], 14); line(f'{i}.text', m['text'], 80, k)
+            k = facts(i); line(f'{i}.name', m['name'], 26); line(f'{i}.maker', m['maker'], 20); line(f'{i}.text', m['text'], 80, k)
             line(f'{i}.why_now', m.get('why_now', ''), 48, k, False); line(f'{i}.talk', m.get('talk', ''), 80, k, False)
             if m.get('talk') and not (data['models'][i].get('hn') or data['models'][i].get('thread')): bad(f'{i}.talk: 댓글 자료가 없는데 썼다')
         if len(ed['spaces']) != min(2, len(data['spaces'])): bad('spaces: 둘')
         for s in ed['spaces']:
             if s['id'] not in data['spaces']: bad(f"spaces: 자료에 없는 {s['id']}"); continue
             line('spaces.name', s['name'], 18); line('spaces.text', s['text'], 60, values(json.dumps(data['spaces'][s['id']])))
-        best = sorted(ups, key=lambda i: -ups[i])[:6]
-        if len(ed['papers']) != min(5, len(best)) or any(p['id'] not in best for p in ed['papers']): bad(f'papers: 상위 6편 {best} 가운데 다섯')
+        best = data.get('papers_pick') or sorted(ups, key=lambda i: -ups[i])[:6]
+        if len(ed['papers']) != min(5, len(best)) or any(p['id'] not in best for p in ed['papers']): bad(f'papers: 해설 후보 {best} 가운데 다섯')
         figs = 0
         for p in ed['papers']:
             k = values(sec.get(p['id'], '')); w = f"papers {p['id']}"
@@ -133,6 +134,7 @@ def check(ed, data, brief):
         for n, i in enumerate(ed['issues'], 1):
             if i['label'] not in ('주의', '논쟁', '검증 필요', '소식'): bad(f'issues {n}: label은 주의, 논쟁, 검증 필요, 소식')
             key = ref_ok(f'issues {n}', i['ref'], ('post', 'thread', 'hn')); k = everything | facts(key) if key else None
+            if i['ref'] in past.get('issues', []): bad(f"issues {n}: 지난 호에 이미 실은 {i['ref']}")
             line(f'issues {n}.title', i['title'], 30, k); line(f'issues {n}.text', i['text'], 140, k)
     except (KeyError, TypeError, ValueError, IndexError, AttributeError) as e:
         bad(f'형식이 맞지 않는다: {type(e).__name__} {e}'); return err, {}

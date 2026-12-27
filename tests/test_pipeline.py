@@ -74,6 +74,30 @@ class Render(unittest.TestCase):
         d, e, _ = sample(); e = copy.deepcopy(e); e['repos'][TOP[0]]['text'] = '<img src=x onerror=alert(1)>'; self.assertNotIn('<img src=x', render.Page(d, e, 'https://x').html())
 
 
+class Newsroom(unittest.TestCase):
+    """start는 매번 main에 표시를 올리고, 원고가 있으면 멈추고, 권한이 없으면 바로 실패한다."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup); t = Path(self.tmp.name)
+        self.env = {**os.environ, 'RETRY_SECONDS': '0', **{f'GIT_{w}_{k}': v for w in ('AUTHOR', 'COMMITTER') for k, v in (('NAME', 'test'), ('EMAIL', 'test@example.invalid'))}}
+        self.origin, self.work = t / 'origin.git', t / 'work'; self.git(t, 'init', '-q', '--bare', '-b', 'main', str(self.origin)); self.git(t, 'clone', '-q', str(self.origin), str(self.work))
+        import newsroom; self.day = newsroom.DAY
+        for f, body in (('pipeline/newsroom.py', (ROOT / 'pipeline/newsroom.py').read_text(encoding='utf-8')), (f'data/{self.day}.json', '{}'), (f'brief/{self.day}.md', 'x')):
+            (self.work / f).parent.mkdir(exist_ok=True); (self.work / f).write_text(body, encoding='utf-8')
+        self.save('first')
+    def git(self, cwd, *a): return subprocess.run(['git', *a], cwd=cwd, env=self.env, check=True, capture_output=True, text=True).stdout
+    def save(self, m): self.git(self.work, 'add', '-A'); self.git(self.work, 'commit', '-q', '-m', m); self.git(self.work, 'push', '-q', 'origin', 'HEAD:main')
+    def start(self): return subprocess.run([sys.executable, 'pipeline/newsroom.py', 'start'], cwd=self.work, env=self.env, capture_output=True, text=True, timeout=30)
+    def test_start_from_other_branch(self):
+        self.git(self.work, 'checkout', '-q', '-b', 'claude/some-branch'); r = self.start(); self.assertEqual(r.returncode, 0, r.stderr); self.assertIn(f'쓸 파일: editions/{self.day}.json', r.stdout)
+        self.assertEqual(self.git(self.origin, 'log', '-1', '--format=%s', 'main').strip(), f'{self.day} 시작'); self.assertEqual(self.git(self.origin, 'branch', '--format=%(refname:short)').split(), ['main'])
+    def test_existing_edition_is_kept(self):
+        (self.work / 'editions').mkdir(); (self.work / f'editions/{self.day}.json').write_text('{"keep": 1}'); self.save('edition')
+        r = self.start(); self.assertEqual(r.returncode, 0, r.stderr); self.assertIn('이미 있다', r.stdout); self.assertNotIn('쓸 파일', r.stdout); self.assertEqual(self.git(self.origin, 'show', f'main:editions/{self.day}.json'), '{"keep": 1}')
+    def test_no_permission_stops_early(self):
+        hook = self.origin / 'hooks/pre-receive'; hook.parent.mkdir(exist_ok=True); hook.write_text('#!/bin/sh\nexit 1\n'); hook.chmod(0o755)
+        r = self.start(); self.assertEqual(r.returncode, 1); self.assertIn('쓰기 권한', r.stderr); self.assertNotIn('쓸 파일', r.stdout)
+
+
 class Notify(unittest.TestCase):
     def test_sends_once(self):
         d, e, _ = sample(); got = []

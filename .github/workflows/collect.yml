@@ -11,6 +11,11 @@ on:
     - cron: "7 7 * * *"
       timezone: "Asia/Seoul"
   workflow_dispatch:
+    inputs:
+      test:
+        description: "시험: 모으기만 하고 올리지 않는다"
+        type: boolean
+        default: false
 permissions: {}
 concurrency:
   group: collect
@@ -22,7 +27,7 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
-        with: {repository: Thysrael/Horizon, ref: e7d54db, path: horizon, persist-credentials: false}
+        with: {repository: Thysrael/Horizon, ref: e7d54dbc20b2b299c36a5d2f7d66a3f8e5e1daac, path: horizon, persist-credentials: false}
       - run: |
           curl -sfL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/horizon/config.json" -o config.json
           pip install -q uv
@@ -53,18 +58,24 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DAY: ${{ steps.day.outputs.day }}
+          TEST: ${{ inputs.test }}
         run: |
-          if [ -f "data/$DAY.json" ] && [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then echo "이미 모았다"; exit 0; fi
+          if [ "$TEST" != true ]; then
+            if [ -f "editions/$DAY.json" ]; then echo "오늘 원고가 이미 있어 자료를 바꾸지 않는다"; exit 0; fi
+            if [ -f "data/$DAY.json" ] && [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then echo "이미 모았다"; exit 0; fi
+          fi
           pip install -q pillow
           python pipeline/collect.py --horizon /tmp/horizon/raw_items.json
+          if [ "$TEST" = true ]; then git status --short | head -5; echo "시험이라 올리지 않는다"; exit 0; fi
           ls brief/20*.md | sort | head -n -14 | xargs -r git rm -q   # 근거 자료는 최근 14일치만 둔다
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data brief assets && git commit -qm "$DAY 자료" || exit 0
-          for i in 1 2 3 4; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+          for i in 1 2 3 4; do git push -q origin HEAD:main && exit 0; git pull -q --rebase origin main; done
+          echo "main에 올리지 못했다"; exit 1
   # 07:50까지 한글 원고가 없으면 간이호를 낸다.
   backup:
     needs: collect
-    if: needs.collect.result == 'success'
+    if: needs.collect.result == 'success' && inputs.test != true
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions: {contents: read, actions: write}

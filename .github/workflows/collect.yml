@@ -66,10 +66,10 @@ jobs:
           fi
           pip install -q pillow
           python pipeline/collect.py --horizon /tmp/horizon/raw_items.json
-          if [ "$TEST" = true ]; then git status --short | head -5; echo "시험이라 올리지 않는다"; exit 0; fi
           ls brief/20*.md | sort | head -n -14 | xargs -r git rm -q   # 근거 자료는 최근 14일치만 둔다
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data brief assets && git commit -qm "$DAY 자료" || exit 0
+          if [ "$TEST" = true ]; then git show --stat --format=%s | tail -2; git push --dry-run origin HEAD:main && echo "올릴 권한이 있다. 시험이라 올리지 않는다"; exit; fi
           for i in 1 2 3 4; do git push -q origin HEAD:main && exit 0; git pull -q --rebase origin main; done
           echo "main에 올리지 못했다"; exit 1
   # 07:50까지 한글 원고가 없으면 간이호를 낸다.

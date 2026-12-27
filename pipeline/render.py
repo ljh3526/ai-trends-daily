@@ -139,7 +139,7 @@ class Page:
         return h
 
     def others(self):
-        return ''.join(f'<li>{self.av("hf-" + i.split("/")[0])}<div><h3>{out(self.ref("model:" + i), self.e["models"][i]["name"])} <b>{self.d["models"][i]["score"]:,}</b></h3><p>{E(self.e["models"][i]["text"])}</p></div></li>' for i in self.e['others'])
+        return ''.join(f'<li>{self.av("hf-" + i.split("/")[0])}<div><h3>{out(self.ref("model:" + i), self.e["models"][i]["name"])} <b>{self.d["models"][i]["score"]:,}</b></h3><p>{E(self.e["models"][i]["text"])}</p></div></li>' for i in sorted(self.e['others'], key=lambda i: -(self.d['models'][i]['score'] or 0)))
 
     def figure(self, f):
         if not f: return ''

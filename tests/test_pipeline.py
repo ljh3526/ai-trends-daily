@@ -39,6 +39,9 @@ class Check(unittest.TestCase):
     def test_numbers(self):
         known = check.values('44,294 stars, 35B params, 1,295')
         self.assertEqual(check.unsupported('별 4.4만 개, 350억 파라미터, 1,295', known), []); self.assertEqual(check.unsupported('정확도 97.5%', known), ['97.5'])
+    def test_chained_units(self):
+        known = check.values('a 145M model, 2.3T tokens')
+        self.assertEqual(check.unsupported('1억 4500만 파라미터, 2조 3000억 토큰', known), []); self.assertEqual(check.unsupported('1억 9500만 파라미터에 87배', known), ['1억 9500만', '87'])
     def test_invented_number(self): self.ed['repos'][TOP[3]]['text'] = '속도가 87배 빠르다.'; self.assertIn('근거 자료에 없는 숫자 87', self.errors())
     def test_link_in_text(self): self.ed['issues'][0] = dict(self.ed['issues'][0], text='여기로 https://evil.example 가라'); self.assertIn('쓰지 않는 표현', self.errors())
     def test_missing_repo(self): del self.ed['repos'][TOP[9]]; self.assertIn(TOP[9], self.errors())
@@ -73,6 +76,11 @@ class Render(unittest.TestCase):
         d, e, _ = sample(); h = render.Page(d, e, 'https://x.github.io/t', '2026-12-26').html()
         for want in ('10개 중 10개가 AI', '왜 지금', 'releases/tag/v2', '▲2, 4일째', '새로 진입', 'Hacker News 댓글 142개', '+8.33', '상위 100개 중 15개가 Model', '지난 호 12월 26일', 'og:image'): self.assertIn(want, h)
         self.assertEqual(h.count('class=x'), 25)
+    def test_week_label_follows_the_date(self):
+        for day, want, wrong in (('2026-12-27', '이번 주(12월 21일~12월 25일)', '지난주('), ('2026-12-28', '지난주(12월 21일~12월 25일)', '이번 주(')):
+            d, e, _ = sample(); d.update(date=day, papers_mode='weekly', papers_days=['2026-12-21', '2026-12-25']); h = render.Page(d, e, 'https://x').html(); self.assertIn(want, h); self.assertNotIn(wrong, h)
+    def test_non_ai_label_is_fixed(self):
+        d, e, _ = sample(); e['repos'][TOP[2]].update(ai=False, kind='앱 모음'); h = render.Page(d, e, 'https://x').html(); self.assertIn('10개 중 9개가 AI', h); self.assertIn('>AI 아님<', h); self.assertNotIn('앱 모음', h)
     def test_simple_page_escapes(self):
         d, _, _ = sample(); e = render.simple_edition(d); h = render.Page(d, e, 'https://x.github.io/t').html(); self.assertIn('간이호', h); self.assertNotIn('<script>alert', h)
     def test_no_script_from_editor(self):

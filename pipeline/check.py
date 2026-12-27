@@ -12,21 +12,25 @@ UNIT = {'만': 1e4, '억': 1e8, '조': 1e12, 'k': 1e3, 'm': 1e6, 'b': 1e9, 't': 
 NUM = re.compile(r'(\d[\d,]*(?:\.\d+)?)[\s-]*(만|억|조|million|billion|trillion|thousand|[kKmMbBtT](?![a-zA-Z]))?')
 
 
+CHAIN = re.compile(r'(?<![\d.,])\d[\d,]*\s*[조억](?:\s*\d[\d,]*\s*[억만])+')
+
+
+def numbers(text):
+    """글 속 숫자를 (단위까지 곱한 값, 적힌 모양)으로 준다. 1억 4500만처럼 이어 쓴 수는 하나로 본다."""
+    one = lambda s: [(float(n.replace(',', '')) * UNIT.get(u.lower(), 1), n + u) for n, u in NUM.findall(s)]
+    return [(sum(v for v, _ in one(c)), c) for c in CHAIN.findall(text)] + one(CHAIN.sub(' ', text))
+
+
 def values(text):
-    out = set()
-    for n, u in NUM.findall(text):
-        v = float(n.replace(',', '')); out.add(v)
-        if u: out.add(v * UNIT[u.lower()])
-    return out
+    return {v for v, _ in numbers(text)} | {float(n.replace(',', '')) for n, _ in NUM.findall(text)}
 
 
 def unsupported(text, known):
     """근거에 없는 숫자를 돌려준다. 10 이하의 정수는 개수나 달로 흔히 쓰여 넘어간다."""
     bad = []
-    for n, u in NUM.findall(text):
-        v = float(n.replace(',', '')) * UNIT.get((u or '').lower(), 1)
+    for v, shown in numbers(text):
         if v == int(v) and v <= 10: continue
-        if not any(abs(v - k) <= max(abs(k) * .015, 1e-9) for k in known): bad.append(n + (u or ''))
+        if not any(abs(v - k) <= max(abs(k) * .015, 1e-9) for k in known): bad.append(shown)
     return bad
 
 

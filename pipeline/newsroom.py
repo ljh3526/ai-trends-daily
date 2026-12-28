@@ -32,6 +32,15 @@ def written(): return (ROOT / f'editions/{DAY}.json').exists()
 def ready(): return (ROOT / f'brief/{DAY}.md').exists() and (ROOT / f'data/{DAY}.json').exists()
 
 
+def portions(path, size=48000):
+    """근거 자료를 한 번에 읽을 만큼씩 나눈 줄 범위. 항목 중간에서는 끊지 않는다."""
+    lines = path.read_text(encoding='utf-8').splitlines(); out, start, n = [], 1, 0
+    for k, line in enumerate(lines, 1):
+        if n > size and line.startswith('#'): out.append((start, k - 1)); start, n = k, 0
+        n += len(line)
+    return out + [(start, len(lines))]
+
+
 def used():
     """클라우드에서 이 실행이 여기까지 쓴 토큰. Claude Code가 남긴 기록에서 숫자만 더한다. 못 읽어도 원고 일은 이어 간다."""
     if os.environ.get('CLAUDE_CODE_REMOTE') != 'true': return ''
@@ -57,7 +66,9 @@ def start():
             time.sleep(20); git('pull', '-q', '--rebase', 'origin', 'main', ok=True)
             if ready(): break
         else: sys.exit('9분 안에 자료가 오지 않았다. GitHub Actions의 collect 실행 기록을 확인해야 한다.')
-    print(f'오늘은 {DAY}\n저장소 폴더: {ROOT}\n근거 자료: {ROOT}/brief/{DAY}.md\n쓸 파일: {ROOT}/editions/{DAY}.json')
+    brief = ROOT / f'brief/{DAY}.md'; cut = portions(brief)
+    how = f" ({len(cut)}번으로 나눠 동시에 읽는다: {', '.join(f'offset {a} limit {b - a + 1}' for a, b in cut)})" if len(cut) > 1 else ''
+    print(f'오늘은 {DAY}\n저장소 폴더: {ROOT}\n근거 자료: {brief}{how}\n쓸 파일: {ROOT}/editions/{DAY}.json')
 
 
 def submit():

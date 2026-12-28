@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """원고를 검사한다. 형식, 길이, 빠진 항목, 그리고 글 속 숫자가 근거 자료에 있는지 본다.
+어제와 겹치는 항목은 짧은지, 새 항목은 자세한지, 순위에 처음 오른 항목은 특집이 있는지도 본다.
 
 사용: python3 pipeline/check.py YYYY-MM-DD   (문제가 있으면 목록을 보여 주고 1로 끝난다)
 """
@@ -10,8 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BANNED = re.compile(r'혁신적|획기적|게임 ?체인저|각광|돌풍|열풍|를 통해|을 통해|에 대한|!|https?:|www\.|[<>]|[\U0001F000-\U0001FAFF\u2600-\u27BF]')
 UNIT = {'만': 1e4, '억': 1e8, '조': 1e12, 'k': 1e3, 'm': 1e6, 'b': 1e9, 't': 1e12, 'million': 1e6, 'billion': 1e9, 'trillion': 1e12, 'thousand': 1e3}
 NUM = re.compile(r'(\d[\d,]*(?:\.\d+)?)[\s-]*(만|억|조|million|billion|trillion|thousand|[kKmMbBtT](?![a-zA-Z]))?')
-
-
+SIZE = {'short': (45, 48, 80, 0), 'feature': (45, 60, 100, 0), 'long': (170, 60, 100, 80)}   # 쓰는 법마다 text, why_now, talk의 최대 글자 수와 text의 최소 글자 수
+BOXES = ('can', 'how', 'differ', 'mind')
+ONLY_DATE = re.compile(r'[\d년월일 ]+(?:에 |자로 )?(?:새로 |처음 )?(?:공개|출시|발표)(?:됐다|되었다|했다|된 모델이다)\.?')   # 공개일은 지면에 따로 나온다
 WORDS = {w: float(k) for k, w in enumerate('one two three four five six seven eight nine ten eleven twelve'.split(), 1)}
 CHAIN = re.compile(r'(?<![\d.,])\d[\d,]*\s*[조억](?:\s*\d[\d,]*\s*[억만])+')
 
@@ -48,12 +50,13 @@ def sections(brief):
 
 def check(ed, data, brief):
     err = []; bad = err.append; sec = sections(brief); everything = values(brief) | values(json.dumps(data))
-    ups = {i: p['up'] for i, p in data['papers'].items()}; past = data.get('past') or {}
+    ups = {i: p['up'] for i, p in data['papers'].items()}; past = data.get('past') or {}; deep = 'features' in data   # 쓰는 법이 없는 옛 자료는 예전 길이로 본다
 
-    def line(where, text, limit, known=None, need=True):
+    def line(where, text, limit, known=None, need=True, least=0):
         if not isinstance(text, str): return bad(f'{where}: 글이 아니다')
         if need and not text.strip(): return bad(f'{where}: 비어 있다')
         if len(text) > limit: bad(f'{where}: {len(text)}자. {limit}자까지')
+        if text.strip() and len(text) < least: bad(f'{where}: {len(text)}자. 자세히 쓸 자리라 {least}자 이상')
         m = BANNED.search(text)
         if m: bad(f'{where}: 쓰지 않는 표현 「{m.group(0)}」')
         if known is not None:
@@ -68,6 +71,16 @@ def check(ed, data, brief):
         if d.get('thread'): k |= values(sec.get('thread:' + d['thread'], ''))
         if d.get('hn'): k |= values(sec.get('hn:' + d['hn'], '') + json.dumps(data['hn'].get(d['hn'], {})))
         return k
+
+    def body(key, item, about, known, old):
+        """쓰는 법에 맞는 길이인지 본다. 근거가 얼마 없으면 길게 쓰라고 하지 않는다."""
+        write = about.get('write'); text, now, talk, least = SIZE.get(write, (old, 48, 80, 0))
+        line(f'{key}.text', item['text'], text, known, least=least if len(sec.get(key, '')) > 900 else 0)
+        line(f'{key}.why_now', item.get('why_now', ''), now, known, False); line(f'{key}.talk', item.get('talk', ''), talk, known, False)
+        if write and ONLY_DATE.fullmatch(item.get('why_now', '')): bad(f'{key}.why_now: 날짜뿐이다. 무엇이 달라졌는지 쓰거나 비운다')
+        for part in ('why_now', 'talk'):
+            if write == 'short' and item.get(part) and part not in about['news']: bad(f'{key}.{part}: 짧게 쓸 항목이고 새 소식이 없다. 비운다')
+        if item.get('talk') and not (about.get('hn') or about.get('thread')): bad(f'{key}.talk: 댓글 자료가 없는데 썼다')
 
     refs = {'repo': data['repos'], 'model': data['models'], 'post': data['posts'], 'thread': data['threads'], 'hn': data['hn']}
     def ref_ok(where, ref, kinds):
@@ -102,9 +115,7 @@ def check(ed, data, brief):
             if n not in ed['repos']: bad(f'repos: {n} 이 없다')
         for n, r in ed['repos'].items():
             if n not in data['repos']: bad(f'repos: 자료에 없는 {n}'); continue
-            k = facts(n); line(f'{n}.kind', r['kind'], 6); line(f'{n}.text', r['text'], 75, k)
-            line(f'{n}.why_now', r.get('why_now', ''), 48, k, False); line(f'{n}.talk', r.get('talk', ''), 80, k, False)
-            if r.get('talk') and not data['repos'][n].get('hn'): bad(f'{n}.talk: 댓글 자료가 없는데 썼다')
+            line(f'{n}.kind', r['kind'], 6); body(n, r, data['repos'][n], facts(n), 75)
             if not isinstance(r.get('ai'), bool): bad(f'{n}.ai: true 또는 false')
         if len(ed['skills']) != min(4, len(data['skills'])): bad('skills: 넷')
         for s in ed['skills']:
@@ -112,6 +123,7 @@ def check(ed, data, brief):
             if s['repo'] not in data['skills']: bad(f"skills: 후보에 없는 {s['repo']}")
             if not s['commands'] or any(not isinstance(i, int) or not 0 <= i < len(have) for i in s['commands']): bad(f"skills {s['repo']}: 없는 명령 번호")
             line(f"skills {s['repo']}.when", s['when'], 40, facts(s['repo']))
+            if deep: line(f"skills {s['repo']}.text", s.get('text', ''), 110, facts(s['repo']), s['repo'] not in ed['repos'], 40)
         if len(ed['talk']) > 3 or any(n not in data['talk'] for n in ed['talk']): bad('talk: 후보에서 셋까지')
         for n in ed['talk']:
             if not (ed['repos'].get(n) or {}).get('talk'): bad(f'talk: {n} 의 talk 문장이 없다')
@@ -121,9 +133,15 @@ def check(ed, data, brief):
             if i not in ed['models']: bad(f'models: {i} 가 없다')
         for i, m in ed['models'].items():
             if i not in data['models']: bad(f'models: 자료에 없는 {i}'); continue
-            k = facts(i); line(f'{i}.name', m['name'], 26); line(f'{i}.maker', m['maker'], 20); line(f'{i}.text', m['text'], 80, k)
-            line(f'{i}.why_now', m.get('why_now', ''), 48, k, False); line(f'{i}.talk', m.get('talk', ''), 80, k, False)
-            if m.get('talk') and not (data['models'][i].get('hn') or data['models'][i].get('thread')): bad(f'{i}.talk: 댓글 자료가 없는데 썼다')
+            line(f'{i}.name', m['name'], 26); line(f'{i}.maker', m['maker'], 20); body(i, m, data['models'][i], facts(i), 80)
+        # 순위에 처음 오른 것은 하나도 빠짐없이 특집으로 쓴다
+        want, got = data.get('features', []), [f['ref'] for f in ed.get('features', [])]
+        if sorted(want) != sorted(got): bad(f'features: 빠진 특집 {sorted(set(want) - set(got))}, 특집이 아닌 것 {sorted(set(got) - set(want))}, 겹친 것 {sorted({x for x in got if got.count(x) > 1})}')
+        for f in ed.get('features', []):
+            key = f['ref'].partition(':')[2]; w = f'features {key}'; k = facts(key); rich = len(sec.get(key, '')) > 1500
+            line(w + '.title', f['title'], 28, k); line(w + '.text', f['text'], 320, k, least=190 if rich else 60)
+            for b in BOXES: line(f'{w}.{b}', f.get(b, ''), 90, k, False)
+            if sum(bool(f.get(b)) for b in BOXES) < (3 if rich else 1): bad(f"{w}: can, how, differ, mind 가운데 {'셋' if rich else '하나'} 이상 채운다")
         if len(ed['spaces']) != min(2, len(data['spaces'])): bad('spaces: 둘')
         for s in ed['spaces']:
             if s['id'] not in data['spaces']: bad(f"spaces: 자료에 없는 {s['id']}"); continue
@@ -133,7 +151,7 @@ def check(ed, data, brief):
         figs = 0
         for p in ed['papers']:
             k = values(sec.get(p['id'], '')); w = f"papers {p['id']}"
-            line(w + '.title', p['title'], 34, k); line(w + '.short', p['short'], 24); line(w + '.text', p['text'], 110, k); f = p.get('figure')
+            line(w + '.title', p['title'], 34, k); line(w + '.short', p['short'], 24); line(w + '.text', p['text'], 170 if deep else 110, k, least=80 if deep else 0); f = p.get('figure')
             if f:
                 figs += 1; line(w + '.figure', f['caption'], 44, k)
                 nums = [r[1] for r in f['rows']] if f['type'] == 'bars' else [f['total'], f['filled']]
@@ -147,7 +165,7 @@ def check(ed, data, brief):
             if i['label'] not in ('주의', '논쟁', '검증 필요', '소식'): bad(f'issues {n}: label은 주의, 논쟁, 검증 필요, 소식')
             key = ref_ok(f'issues {n}', i['ref'], ('post', 'thread', 'hn')); k = everything | facts(key) if key else None
             if i['ref'] in past.get('issues', []): bad(f"issues {n}: 지난 호에 이미 실은 {i['ref']}")
-            line(f'issues {n}.title', i['title'], 30, k); line(f'issues {n}.text', i['text'], 140, k)
+            line(f'issues {n}.title', i['title'], 30, k); line(f'issues {n}.text', i['text'], 190 if deep else 140, k, least=80 if deep else 0)
     except (KeyError, TypeError, ValueError, IndexError, AttributeError) as e:
         bad(f'형식이 맞지 않는다: {type(e).__name__} {e}'); return err, {}
     return err, {'주제별 추천': sums, '전체 추천': total}

@@ -21,6 +21,7 @@ GitHub의 인기 저장소와 AI 스킬, Hugging Face의 인기 모델과 논문
 | 시험 알림 보내기 | Actions > publish > Run workflow에서 시험에 체크한다 |
 | 알림 시각 바꾸기 | `.github/workflows/publish.yml`의 `--at 08:00` |
 | 글의 기준 바꾸기 | `EDITOR.md`, `profiles/` |
+| 한 줄, 자세히, 특집을 가르는 기준 바꾸기 | `pipeline/collect.py`의 `write_as`. 글자 수는 `EDITOR.md`와 `pipeline/check.py`의 `SIZE`를 함께 고친다 |
 | 모양 바꾸기 | `pipeline/style.css` (지난 호까지 한꺼번에 바뀐다) |
 | 잠시 멈추기 | claude.ai/code/routines 에서 작업 두 개(07:10, 07:30)를 끄고, Actions에서 collect를 끈다 |
 

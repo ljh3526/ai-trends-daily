@@ -52,10 +52,32 @@ a:hover{text-decoration-color:currentColor}
 .picks h3{font-size:19px;margin:6px 0 2px;overflow-wrap:anywhere}
 .chip{display:inline-block;font-size:14px;font-weight:700;line-height:1;padding:6px 9px;border-radius:5px;background:var(--field,var(--paper));color:var(--on)}
 .chip.warn{background:var(--warn);color:#fff}
+.chip.know{background:var(--ink);color:var(--paper)}
 
 nav{display:flex;gap:8px;padding:10px var(--edge);background:var(--paper);border-block:1px solid var(--line);z-index:2}
 nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;font-weight:600;font-size:15px;text-decoration:none;border-radius:8px}
 nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+
+/* 특집: 순위에 처음 오른 것 */
+.feats{padding:34px var(--edge) 12px}
+.feats ul{margin-top:20px}
+.feats li{scroll-margin-top:68px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.jump .chip{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;text-decoration:none}
+.head{background:var(--field);color:var(--on);margin-inline:calc(-1*var(--edge));padding:18px var(--edge) 16px;--sub:color-mix(in srgb,var(--on) 82%,var(--field))}
+.who{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.35}
+.who img{border-radius:8px;display:block;background:#fff}
+.who b{display:block;font-size:16px;overflow-wrap:anywhere}
+.head h3{font:900 clamp(25px,2.3vw,31px)/1.2 var(--head);letter-spacing:-.02em;margin:13px 0 10px;text-wrap:balance}
+.nums{font-size:14px;color:var(--sub);line-height:1.5}
+.nums b{font-size:19px;font-weight:800;color:var(--on);font-variant-numeric:tabular-nums}
+.story{padding:16px 0 32px}
+.story>p:first-child{font-size:17px;line-height:1.62}
+.story dl{margin:14px 0 0;border-top:1px solid var(--line)}
+.story dl div{display:grid;grid-template-columns:5.1em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55}
+.story dt{font-weight:700}
+.story dd{margin:0}
+.story .now{margin-top:12px}
 
 /* 순위판 */
 .board{background:var(--field);color:var(--on);padding:32px var(--edge) 28px;--ink:var(--on);--sub:color-mix(in srgb,var(--on) 82%,var(--field))}
@@ -73,14 +95,20 @@ nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
 .bar,.rank p,.rank small{grid-column:2/-1}
 .bar{position:relative;display:flex;gap:2px;margin:10px 0 8px}
-.bar i{height:13px;background:var(--on)}
+.bar i{height:11px;background:var(--on)}
 .bar i:last-of-type{border-radius:0 4px 4px 0}
 .bar .var{background:color-mix(in srgb,var(--on) 52%,var(--field))}
-.bar u{position:absolute;top:-4px;width:3px;margin-left:-3px;height:21px;background:var(--on);box-shadow:0 0 0 2px var(--field)}
+.bar u{position:absolute;top:-4px;width:3px;margin-left:-3px;height:19px;background:var(--on);box-shadow:0 0 0 2px var(--field)}
 .none .bar i{background:repeating-linear-gradient(135deg,var(--on) 0 2px,transparent 2px 6px);box-shadow:inset 0 0 0 1.5px var(--on)}
 .rank p{font-size:16px;line-height:1.5}
 .rank small{font-size:14px;color:var(--sub);margin-top:3px}
 .hot{color:var(--field);background:var(--on);padding:2px 6px;border-radius:4px;font-weight:700;white-space:nowrap}
+
+/* 어제도 있던 것과 특집으로 다룬 것은 한 줄로 */
+.rank .lite{padding:11px 0}
+.lite .bar{margin:7px 0 5px}
+.rank .lite p{font-size:15px}
+.go{font-weight:700;white-space:nowrap}
 
 /* 옆면 */
 .side{padding:34px var(--edge) 38px;display:grid;gap:42px;align-content:start}
@@ -94,6 +122,8 @@ nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .logos img{border-radius:8px;margin-top:3px;background:#fff}
 .skills h3 b,.logos h3 b{font-weight:800;font-variant-numeric:tabular-nums}
 .side li p{font-size:16px;line-height:1.5}
+.side li .when{font-weight:600;margin-bottom:2px}
+.under{padding-top:4px}
 .cmd{display:flex;gap:8px;align-items:stretch;margin-top:9px}
 pre{flex:1;margin:0;padding:11px 26px 11px 12px;overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:color-mix(in srgb,var(--ink) 7%,var(--paper));border-radius:7px}
 button{flex:none;min-width:58px;min-height:44px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font:600 14px var(--body);cursor:pointer}
@@ -163,6 +193,18 @@ footer p{max-width:78ch}
   .chap.hf .board{order:2}
   .chap.gh .board,.chap.hf .side{padding-right:44px}
   .chap.gh .side,.chap.hf .board{padding-left:44px}
+  .chap.low{grid-template-rows:auto 1fr}
+  .chap.low .side{grid-column:2;grid-row:1/3}
+  .chap.low .under{grid-column:1;grid-row:2;padding:34px 44px 38px var(--edge)}
+  .feats{padding-block:40px 24px}
+  .jump{display:none}
+  .feats ul{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;margin-top:24px}
+  .feats li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+  .feats li:first-child:nth-last-child(odd){grid-column:1/-1;grid-template-columns:1fr 1.25fr;grid-template-rows:auto;grid-row:auto;column-gap:36px;margin-bottom:36px}
+  .feats li:first-child:nth-last-child(odd) .story{padding-block:0}
+  .feats li:first-child:nth-last-child(odd) h3{font-size:clamp(32px,3.5vw,46px);margin-block:18px 14px}
+  .head{margin:0;padding:20px 22px 18px;border-radius:8px}
+  .story{padding-bottom:40px}
   .papers{grid-template-columns:1fr 1.5fr;gap:60px}
   .plist li:first-child{border-top:0;padding-top:4px}
 }

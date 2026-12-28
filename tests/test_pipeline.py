@@ -120,6 +120,12 @@ class Newsroom(unittest.TestCase):
         (self.work / 'editions').mkdir(); (self.work / f'editions/{self.day}.json').write_text('{"keep": 1}'); self.save('edition')
         r = self.start(); self.assertEqual(r.returncode, 0, r.stderr); self.assertIn('이미 있다', r.stdout); self.assertNotIn('쓸 파일', r.stdout); self.assertEqual(self.git(self.origin, 'show', f'main:editions/{self.day}.json'), '{"keep": 1}')
         self.assertEqual(self.git(self.origin, 'log', '-1', '--format=%s', 'main').strip(), 'edition')
+    def test_cloud_run_reports_tokens(self):
+        (self.work / 'editions').mkdir(); (self.work / f'editions/{self.day}.json').write_text('{}'); self.save('edition'); log = self.work.parent / 'conf/projects/x/a.jsonl'; log.parent.mkdir(parents=True)
+        row = lambda i, out: json.dumps({'message': {'id': i, 'usage': {'input_tokens': 2, 'cache_creation_input_tokens': 5000, 'cache_read_input_tokens': 12000, 'output_tokens': out}}})
+        log.write_text('\n'.join(['{"type": "user"}', row('m1', 1), row('m1', 90), row('m2', 10)])); self.assertNotIn('토큰', self.start().stdout)
+        self.env.update(CLAUDE_CODE_REMOTE='true', CLAUDE_CONFIG_DIR=str(self.work.parent / 'conf')); self.assertIn('새로 읽음 10,004, 다시 읽음 24,000, 씀 100 (응답 2번)', self.start().stdout)
+        log.write_text('{"usage" broken'); r = self.start(); self.assertEqual(r.returncode, 0); self.assertIn('읽지 못했다', r.stdout)
     def test_second_writer_does_not_overwrite(self):
         (self.work / 'pipeline/check.py').write_text(''); self.save('check'); got = []; pair = (self.work, self.other())
         for w in pair: self.assertIn('쓸 파일', self.start(cwd=w).stdout)

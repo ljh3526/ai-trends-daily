@@ -4,7 +4,7 @@
 start   main에 시작 표시를 올려 수집을 깨우고, 오늘 자료가 준비될 때까지 기다린다. 원고가 있으면 아무것도 올리지 않고 끝낸다.
 submit  원고를 검사하고 main에 올린다. 올라가면 발행 워크플로가 시작된다. 다른 실행이 먼저 올렸으면 덮어쓰지 않는다.
 """
-import datetime as dt, os, subprocess, sys, time
+import datetime as dt, json, os, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,9 +32,22 @@ def written(): return (ROOT / f'editions/{DAY}.json').exists()
 def ready(): return (ROOT / f'brief/{DAY}.md').exists() and (ROOT / f'data/{DAY}.json').exists()
 
 
+def used():
+    """클라우드에서 이 실행이 여기까지 쓴 토큰. Claude Code가 남긴 기록에서 숫자만 더한다. 못 읽어도 원고 일은 이어 간다."""
+    if os.environ.get('CLAUDE_CODE_REMOTE') != 'true': return ''
+    try:
+        logs = (Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude') / 'projects').glob('*/*.jsonl'); seen = {}
+        for line in max(logs, key=lambda p: p.stat().st_mtime).read_text(encoding='utf-8').splitlines():
+            m = json.loads(line).get('message') if '"usage"' in line else None
+            if isinstance(m, dict) and m.get('usage'): seen[m['id']] = m['usage']   # 한 응답이 여러 줄로 남아 한 번만 센다
+        n = lambda *k: sum(u.get(x) or 0 for u in seen.values() for x in k)
+        return f"\n여기까지 쓴 토큰: 새로 읽음 {n('input_tokens', 'cache_creation_input_tokens'):,}, 다시 읽음 {n('cache_read_input_tokens'):,}, 씀 {n('output_tokens'):,} (응답 {len(seen)}번)"
+    except Exception as x: return f'\n토큰 기록을 읽지 못했다: {type(x).__name__}'
+
+
 def start():
     git('fetch', '-q', 'origin', 'main'); git('checkout', '-q', '-B', 'main', 'origin/main'); done = f'{DAY} 원고가 이미 있다. 할 일이 없으니 여기서 끝낸다.'
-    if written(): return print(done)
+    if written(): return print(done + used())
     # 쓸 원고가 있으면 늘 시작 표시를 올린다. 올릴 권한이 없으면 원고를 쓰기 전에 여기서 멈춘다.
     (ROOT / 'run').mkdir(exist_ok=True); (ROOT / 'run/start.txt').write_text(f'{DAY} {time.time_ns()}\n'); push(f'{DAY} 시작')
     if written(): return print(done)
@@ -50,7 +63,7 @@ def start():
 def submit():
     r = subprocess.run([sys.executable, str(ROOT / 'pipeline/check.py'), DAY], cwd=ROOT)
     if r.returncode: sys.exit(1)
-    print('올렸다. 발행은 자동으로 이어진다.' if push(f'{DAY} 원고') else f'{DAY} 원고를 다른 실행이 먼저 올렸다. 덮어쓰지 않고 여기서 끝낸다.')
+    print(('올렸다. 발행은 자동으로 이어진다.' if push(f'{DAY} 원고') else f'{DAY} 원고를 다른 실행이 먼저 올렸다. 덮어쓰지 않고 여기서 끝낸다.') + used())
 
 
 if __name__ == '__main__':

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""원고 작성자가 쓰는 두 명령.
+"""원고 작성자가 쓰는 두 명령. 07:10 예약과 07:30 예비 예약이 같은 명령을 쓴다.
 
-start   main에 시작 표시를 올려 수집을 깨우고, 오늘 자료가 준비될 때까지 기다린다.
-submit  원고를 검사하고 main에 올린다. 올라가면 발행 워크플로가 시작된다.
+start   main에 시작 표시를 올려 수집을 깨우고, 오늘 자료가 준비될 때까지 기다린다. 원고가 있으면 아무것도 올리지 않고 끝낸다.
+submit  원고를 검사하고 main에 올린다. 올라가면 발행 워크플로가 시작된다. 다른 실행이 먼저 올렸으면 덮어쓰지 않는다.
 """
 import datetime as dt, os, subprocess, sys, time
 from pathlib import Path
@@ -18,21 +18,26 @@ def git(*a, ok=False):
 
 
 def push(message):
+    """main에 올린다. 같은 파일을 다른 실행이 먼저 올렸으면 그쪽을 남기고 False를 준다."""
     git('add', '-A', *[d for d in ('editions', 'run') if (ROOT / d).exists()]); git('commit', '-q', '-m', message)
     for _ in range(4):   # 수집 워크플로가 먼저 올렸으면 받아서 다시 올린다
-        if git('push', '-q', 'origin', 'HEAD:main', ok=True).returncode == 0: return
-        git('pull', '-q', '--rebase', 'origin', 'main', ok=True); time.sleep(float(os.environ.get('RETRY_SECONDS', 2)))
+        if git('push', '-q', 'origin', 'HEAD:main', ok=True).returncode == 0: return True
+        if git('pull', '-q', '--rebase', 'origin', 'main', ok=True).returncode and git('ls-files', '-u').stdout:
+            git('rebase', '--abort'); git('checkout', '-q', '-B', 'main', 'origin/main'); return False
+        time.sleep(float(os.environ.get('RETRY_SECONDS', 2)))
     sys.exit('main에 올리지 못했다. 저장소 쓰기 권한을 확인해야 한다.')
 
 
+def written(): return (ROOT / f'editions/{DAY}.json').exists()
 def ready(): return (ROOT / f'brief/{DAY}.md').exists() and (ROOT / f'data/{DAY}.json').exists()
 
 
 def start():
-    git('fetch', '-q', 'origin', 'main'); git('checkout', '-q', '-B', 'main', 'origin/main')
-    # 매번 시작 표시를 올린다. 올릴 권한이 없으면 원고를 쓰기 전에 여기서 멈춘다.
+    git('fetch', '-q', 'origin', 'main'); git('checkout', '-q', '-B', 'main', 'origin/main'); done = f'{DAY} 원고가 이미 있다. 할 일이 없으니 여기서 끝낸다.'
+    if written(): return print(done)
+    # 쓸 원고가 있으면 늘 시작 표시를 올린다. 올릴 권한이 없으면 원고를 쓰기 전에 여기서 멈춘다.
     (ROOT / 'run').mkdir(exist_ok=True); (ROOT / 'run/start.txt').write_text(f'{DAY} {time.time_ns()}\n'); push(f'{DAY} 시작')
-    if (ROOT / f'editions/{DAY}.json').exists(): return print(f'{DAY} 원고가 이미 있다. 할 일이 없으니 여기서 끝낸다.')
+    if written(): return print(done)
     if not ready():
         print('수집을 깨웠다. 자료를 기다린다.', flush=True)
         for _ in range(27):
@@ -45,7 +50,7 @@ def start():
 def submit():
     r = subprocess.run([sys.executable, str(ROOT / 'pipeline/check.py'), DAY], cwd=ROOT)
     if r.returncode: sys.exit(1)
-    push(f'{DAY} 원고'); print('올렸다. 발행은 자동으로 이어진다.')
+    print('올렸다. 발행은 자동으로 이어진다.' if push(f'{DAY} 원고') else f'{DAY} 원고를 다른 실행이 먼저 올렸다. 덮어쓰지 않고 여기서 끝낸다.')
 
 
 if __name__ == '__main__':

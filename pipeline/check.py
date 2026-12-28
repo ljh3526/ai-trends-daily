@@ -3,7 +3,7 @@
 
 사용: python3 pipeline/check.py YYYY-MM-DD   (문제가 있으면 목록을 보여 주고 1로 끝난다)
 """
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -12,6 +12,7 @@ UNIT = {'만': 1e4, '억': 1e8, '조': 1e12, 'k': 1e3, 'm': 1e6, 'b': 1e9, 't': 
 NUM = re.compile(r'(\d[\d,]*(?:\.\d+)?)[\s-]*(만|억|조|million|billion|trillion|thousand|[kKmMbBtT](?![a-zA-Z]))?')
 
 
+WORDS = {w: float(k) for k, w in enumerate('one two three four five six seven eight nine ten eleven twelve'.split(), 1)}
 CHAIN = re.compile(r'(?<![\d.,])\d[\d,]*\s*[조억](?:\s*\d[\d,]*\s*[억만])+')
 
 
@@ -22,7 +23,7 @@ def numbers(text):
 
 
 def values(text):
-    return {v for v, _ in numbers(text)} | {float(n.replace(',', '')) for n, _ in NUM.findall(text)}
+    return {v for v, _ in numbers(text)} | {float(n.replace(',', '')) for n, _ in NUM.findall(text)} | {WORDS[w] for w in re.findall('[a-z]+', text.lower()) if w in WORDS}
 
 
 def unsupported(text, known):
@@ -32,6 +33,11 @@ def unsupported(text, known):
         if v == int(v) and v <= 10: continue
         if not any(abs(v - k) <= max(abs(k) * .015, 1e-9) for k in known): bad.append(shown)
     return bad
+
+
+def same_word(a, b):
+    """조사만 다르면 같은 낱말로 본다(노트북, 노트북에서). AI는 매일 쓰일 말이라 뺀다."""
+    n = len(os.path.commonprefix([a, b])); return n >= max(2, min(len(a), len(b)) - 1) and not a.startswith('AI')
 
 
 def sections(brief):
@@ -82,6 +88,8 @@ def check(ed, data, brief):
         for side in ('github', 'hf'):
             c = ed['cover'][side]; h = c['headline']
             if len(h) != 3 or any(not 1 <= len(x) <= 5 for x in h): bad(f'cover.{side}.headline: 세 줄, 한 줄에 5자 이하')
+            again = [w for w in ' '.join(h).split() if any(same_word(w, o) for o in (past.get('cover') or {}).get(side, []))]
+            if again: bad(f'cover.{side}.headline: 지난 호 표지에 쓴 낱말 {", ".join(again)}. 다른 흐름이나 다른 말로 쓴다')
             line(f'cover.{side}.headline', ' '.join(h), 20); line(f'cover.{side}.why', c['why'], 60, everything | set(sums.values()) | share | {total, len(ups)})
         kinds = [p['kind'] for p in ed['picks']]
         if kinds[:2] != ['try', 'get'] or len(kinds) != 3 or kinds[2] not in ('care', 'know'): bad('picks: try, get, care(또는 know) 순서로 셋')
@@ -98,7 +106,7 @@ def check(ed, data, brief):
             line(f'{n}.why_now', r.get('why_now', ''), 48, k, False); line(f'{n}.talk', r.get('talk', ''), 80, k, False)
             if r.get('talk') and not data['repos'][n].get('hn'): bad(f'{n}.talk: 댓글 자료가 없는데 썼다')
             if not isinstance(r.get('ai'), bool): bad(f'{n}.ai: true 또는 false')
-        if len(ed['skills']) != 4: bad('skills: 넷')
+        if len(ed['skills']) != min(4, len(data['skills'])): bad('skills: 넷')
         for s in ed['skills']:
             have = (data['repos'].get(s['repo']) or {}).get('install') or []
             if s['repo'] not in data['skills']: bad(f"skills: 후보에 없는 {s['repo']}")

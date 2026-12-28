@@ -42,6 +42,7 @@ class Check(unittest.TestCase):
     def test_chained_units(self):
         known = check.values('a 145M model, 2.3T tokens')
         self.assertEqual(check.unsupported('1억 4500만 파라미터, 2조 3000억 토큰', known), []); self.assertEqual(check.unsupported('1억 9500만 파라미터에 87배', known), ['1억 9500만', '87'])
+    def test_number_words(self): self.brief = self.brief.replace('53 builds', 'three teams, 53 builds'); self.ed['papers'][0]['figure']['rows'][0][1] = 3; self.assertEqual(self.errors(), '')
     def test_invented_number(self): self.ed['repos'][TOP[3]]['text'] = '속도가 87배 빠르다.'; self.assertIn('근거 자료에 없는 숫자 87', self.errors())
     def test_link_in_text(self): self.ed['issues'][0] = dict(self.ed['issues'][0], text='여기로 https://evil.example 가라'); self.assertIn('쓰지 않는 표현', self.errors())
     def test_missing_repo(self): del self.ed['repos'][TOP[9]]; self.assertIn(TOP[9], self.errors())
@@ -53,6 +54,12 @@ class Check(unittest.TestCase):
     def test_no_repeats(self):
         self.data['past'] = {'picks': [self.ed['picks'][0]['ref']], 'issues': [self.ed['issues'][0]['ref']]}; self.data['papers_pick'] = PAPERS[1:8]; got = self.errors()
         for want in ('최근 다섯 호에서 이미 고른', '지난 호에 이미 실은', '해설 후보'): self.assertIn(want, got)
+    def test_cover_words_change_daily(self):
+        self.data['past'] = {'cover': {'github': ['바깥을', '읽는', '에이전트를'], 'hf': ['에이전트']}}; got = self.errors(); self.assertIn('cover.github.headline: 지난 호 표지에 쓴 낱말 에이전트.', got); self.assertIn('cover.hf.headline: 지난 호 표지에 쓴 낱말 에이전트.', got)
+        self.data['past'] = {'cover': {'github': ['노트북', '맞춤', '모델'], 'hf': ['AI', '큰']}}; self.ed['cover']['hf']['headline'] = ['폰에서', '큰', 'AI 모델']; self.assertEqual(self.errors(), '')
+    def test_same_word(self):
+        for a, b, want in (('노트북', '노트북에서', True), ('모델', '모델은', True), ('모델', '모이는', False), ('읽는', '읽어', False), ('PC로', 'PC에서', True), ('AI', 'AI가', False), ('큰', '큰', False)): self.assertEqual(check.same_word(a, b), want, (a, b))
+    def test_fewer_skill_candidates(self): self.data['skills'] = TOP[:3]; self.ed['skills'] = self.ed['skills'][:3]; self.assertEqual(self.errors(), '')
     def test_broken_shape(self): self.ed.pop('cover'); self.assertIn('형식이 맞지 않는다', self.errors())
 
 
@@ -66,8 +73,13 @@ class Collect(unittest.TestCase):
         try: rows, pages = collect.trending('daily', [])
         finally: collect.text = old
         self.assertEqual((rows['a/b'], pages), ({'gain': 1234, 'total': 12345, 'desc': 'Fast & small'}, 1))
-    def test_shown_papers_step_aside(self):
-        ids = [str(i) for i in range(12)]; self.assertEqual(collect.fresh_first(ids, {'0', '1'}), ids[2:9]); self.assertEqual(collect.fresh_first(ids[:6], set(ids[:4])), ['4', '5', '0', '1', '2'])
+    def test_shown_items_step_aside(self):
+        ids = [str(i) for i in range(12)]; day = '2026-12-2{}'.format; self.assertEqual(collect.fresh_first(ids, {'0': day(7), '1': day(7)}), ids[2:9])
+        self.assertEqual(collect.fresh_first(ids[:6], {'0': day(8), '1': day(7), '2': day(8), '3': day(6)}), ['4', '5', '3', '1', '0'])   # 모자라면 실은 지 오래된 것부터
+        self.assertEqual(collect.fresh_first(ids[:3], {}, 9, 6), ids[:3])
+    def test_last_shown(self):
+        past = [{'date': '2026-12-27', 'skills': [{'repo': 'a/b'}, {'repo': 'c/d'}], 'talk': ['x/y'], 'spaces': [{'id': 's/1'}]}, {'date': '2026-12-28', 'skills': [{'repo': 'a/b'}]}]
+        self.assertEqual(collect.last_shown(past, 'skills'), {'a/b': '2026-12-28', 'c/d': '2026-12-27'}); self.assertEqual((collect.last_shown(past, 'talk'), collect.last_shown(past, 'spaces'), collect.last_shown([], 'skills')), ({'x/y': '2026-12-27'}, {'s/1': '2026-12-27'}, {}))
     def test_model_words(self): self.assertEqual(collect.key_words('Qwen/Qwen4-35B-A3B'), ['Qwen4']); self.assertEqual(collect.squash('Qwen 4 is out'), 'qwen4isout')
 
 
@@ -88,7 +100,7 @@ class Render(unittest.TestCase):
 
 
 class Newsroom(unittest.TestCase):
-    """start는 매번 main에 표시를 올리고, 원고가 있으면 멈추고, 권한이 없으면 바로 실패한다."""
+    """start는 쓸 원고가 있을 때만 main에 표시를 올리고, 권한이 없으면 바로 실패한다. 두 실행이 겹치면 먼저 올린 쪽이 남는다."""
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup); t = Path(self.tmp.name)
         self.env = {**os.environ, 'RETRY_SECONDS': '0', **{f'GIT_{w}_{k}': v for w in ('AUTHOR', 'COMMITTER') for k, v in (('NAME', 'test'), ('EMAIL', 'test@example.invalid'))}}
@@ -99,13 +111,26 @@ class Newsroom(unittest.TestCase):
         self.save('first')
     def git(self, cwd, *a): return subprocess.run(['git', *a], cwd=cwd, env=self.env, check=True, capture_output=True, text=True).stdout
     def save(self, m): self.git(self.work, 'add', '-A'); self.git(self.work, 'commit', '-q', '-m', m); self.git(self.work, 'push', '-q', 'origin', 'HEAD:main')
-    def start(self): return subprocess.run([sys.executable, 'pipeline/newsroom.py', 'start'], cwd=self.work, env=self.env, capture_output=True, text=True, timeout=30)
+    def start(self, cmd='start', cwd=None): return subprocess.run([sys.executable, 'pipeline/newsroom.py', cmd], cwd=cwd or self.work, env=self.env, capture_output=True, text=True, timeout=30)
+    def other(self): p = self.work.parent / 'other'; self.git(p.parent, 'clone', '-q', str(self.origin), str(p)); return p
     def test_start_from_other_branch(self):
         self.git(self.work, 'checkout', '-q', '-b', 'claude/some-branch'); r = self.start(); self.assertEqual(r.returncode, 0, r.stderr); self.assertIn(f'쓸 파일: {self.work.resolve()}/editions/{self.day}.json', r.stdout)
         self.assertEqual(self.git(self.origin, 'log', '-1', '--format=%s', 'main').strip(), f'{self.day} 시작'); self.assertEqual(self.git(self.origin, 'branch', '--format=%(refname:short)').split(), ['main'])
     def test_existing_edition_is_kept(self):
         (self.work / 'editions').mkdir(); (self.work / f'editions/{self.day}.json').write_text('{"keep": 1}'); self.save('edition')
         r = self.start(); self.assertEqual(r.returncode, 0, r.stderr); self.assertIn('이미 있다', r.stdout); self.assertNotIn('쓸 파일', r.stdout); self.assertEqual(self.git(self.origin, 'show', f'main:editions/{self.day}.json'), '{"keep": 1}')
+        self.assertEqual(self.git(self.origin, 'log', '-1', '--format=%s', 'main').strip(), 'edition')
+    def test_second_writer_does_not_overwrite(self):
+        (self.work / 'pipeline/check.py').write_text(''); self.save('check'); got = []; pair = (self.work, self.other())
+        for w in pair: self.assertIn('쓸 파일', self.start(cwd=w).stdout)
+        for k, w in enumerate(pair): (w / 'editions').mkdir(); (w / f'editions/{self.day}.json').write_text(f'{{"by": {k}}}')
+        for w in pair: r = self.start('submit', w); self.assertEqual(r.returncode, 0, r.stderr); got.append(r.stdout)
+        self.assertIn('올렸다. 발행은', got[0]); self.assertIn('다른 실행이 먼저 올렸다', got[1]); self.assertEqual(self.git(self.origin, 'show', f'main:editions/{self.day}.json'), '{"by": 0}')
+        self.assertEqual(self.git(pair[1], 'status', '--porcelain', '--branch').split('...')[0].strip(), '## main')
+    def test_two_starts_at_once(self):
+        other = self.other(); hook = self.work / '.git/hooks/pre-push'; hook.parent.mkdir(exist_ok=True)   # 올리는 바로 그 순간 다른 실행이 먼저 올린다
+        hook.write_text(f'#!/bin/sh\nrm -f "$0"; unset $(git rev-parse --local-env-vars); cd "{other}" && mkdir -p run && echo other > run/start.txt && git add -A && git commit -q -m other && git push -q origin HEAD:main\n'); hook.chmod(0o755)
+        r = self.start(); self.assertEqual(r.returncode, 0, r.stderr); self.assertIn('쓸 파일', r.stdout); self.assertFalse(hook.exists()); self.assertEqual((self.work / 'run/start.txt').read_text(), 'other\n'); self.assertEqual(self.git(self.work, 'status', '--porcelain'), '')
     def test_no_permission_stops_early(self):
         hook = self.origin / 'hooks/pre-receive'; hook.parent.mkdir(exist_ok=True); hook.write_text('#!/bin/sh\nexit 1\n'); hook.chmod(0o755)
         r = self.start(); self.assertEqual(r.returncode, 1); self.assertIn('쓰기 권한', r.stderr); self.assertNotIn('쓸 파일', r.stdout)

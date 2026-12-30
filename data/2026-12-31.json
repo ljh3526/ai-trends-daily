@@ -1,0 +1,1878 @@
+{
+ "date": "2026-12-31",
+ "collected_at": "2026-12-31T07:11:57+09:00",
+ "pages": 29,
+ "first_issue": false,
+ "prev_date": "2026-12-30",
+ "last_issue": "2026-12-30",
+ "since": "2026-12-27",
+ "top": [
+  "cursor/plugins",
+  "0x0funky/agent-sprite-forge",
+  "HeyPuter/everything",
+  "BitterSecurity/Decepticon",
+  "mattpocock/skills",
+  "BaaRai/ARTEX",
+  "morluto/rea",
+  "shinyobjectz/raea",
+  "Panniantong/Agent-Reach",
+  "pingdotgg/t3code"
+ ],
+ "skills": [
+  "mattpocock/skills",
+  "obra/superpowers",
+  "heydamir/unslop",
+  "nexu-io/openmotion",
+  "anthropics/skills",
+  "JuneYaooo/rea-video",
+  "lemomo-ai/lemo-opuscar"
+ ],
+ "month": [
+  [
+   "stablyai/orca",
+   78849
+  ],
+  [
+   "ccch1mneyyy/dsh-Go",
+   52290
+  ],
+  [
+   "walidboulanouar/freefall",
+   47701
+  ],
+  [
+   "wrong-nebula/sculta",
+   42466
+  ],
+  [
+   "Ray-lea/Argus",
+   40045
+  ]
+ ],
+ "talk": [
+  "constantterm/gln",
+  "xraymemory/shrooms.md",
+  "colombo-77/trapman",
+  "kpdyer/dualcoll"
+ ],
+ "newborn": {
+  "walidboulanouar/freefall": 16,
+  "wrong-nebula/sculta": 29
+ },
+ "repos": {
+  "cursor/plugins": {
+   "write": "feature",
+   "last": null,
+   "news": [],
+   "gain": 2631,
+   "total": 32520,
+   "week": null,
+   "month": 9082,
+   "created": "2026-01-23",
+   "license": "",
+   "desc": "Cursor plugin specification and official plugins",
+   "release": null,
+   "hn": null,
+   "install": []
+  },
+  "0x0funky/agent-sprite-forge": {
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "gain": 2252,
+   "total": 14693,
+   "week": 5225,
+   "month": 6077,
+   "created": "2026-04-23",
+   "license": "MIT",
+   "desc": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+   "release": {
+    "date": "2026-12-30",
+    "title": "v1.2.1 — Twenty-one improvements, sent in by nine people",
+    "url": "https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.2.1"
+   },
+   "hn": null,
+   "install": [
+    "claude plugin marketplace add 0x0funky/agent-sprite-forge --sparse .claude-plugin skills",
+    "claude plugin install agent-sprite-forge@agent-sprite-forge",
+    "python -m pip install -r requirements.txt"
+   ]
+  },
+  "HeyPuter/everything": {
+   "write": "long",
+   "last": "2026-12-29",
+   "news": [],
+   "gain": 2089,
+   "total": 18765,
+   "week": 5631,
+   "month": null,
+   "created": "2026-10-13",
+   "license": "MIT",
+   "desc": "We're rebuilding and open-sourcing the world’s software from scratch.",
+   "release": null,
+   "hn": null,
+   "install": []
+  },
+  "BitterSecurity/Decepticon": {
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "gain": 2028,
+   "total": 31961,
+   "week": 7201,
+   "month": 22629,
+   "created": "2025-06-06",
+   "license": "Apache-2.0",
+   "desc": "Autonomous Hacking Agent for Red Team",
+   "release": null,
+   "hn": null,
+   "install": [
+    "pip install decepticon",
+    "pip install \"decepticon[neo4j]\""
+   ]
+  },
+  "mattpocock/skills": {
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "gain": 1703,
+   "total": 362273,
+   "week": 5361,
+   "month": 26360,
+   "created": "2026-02-03",
+   "license": "MIT",
+   "desc": "Skills for Real Engineers. Straight from my .agents directory.",
+   "release": null,
+   "hn": null,
+   "install": [
+    "claude plugin install mattpocock-skills@claude-plugins-official"
+   ]
+  },
+  "BaaRai/ARTEX": {
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [
+    "why_now"
+   ],
+   "gain": 1689,
+   "total": 59670,
+   "week": 8766,
+   "month": 32580,
+   "created": "2026-10-08",
+   "license": "AGPL-3.0",
+   "desc": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+   "release": {
+    "date": "2026-12-31",
+    "title": "v0.7.3",
+    "url": "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3"
+   },
+   "hn": null,
+   "install": []
+  },
+  "morluto/rea": {
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "gain": 1615,
+   "total": 517109,
+   "week": null,
+   "month": null,
+   "created": "2026-04-14",
+   "license": "MIT",
+   "desc": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+   "release": null,
+   "hn": null,
+   "install": []
+  },
+  "shinyobjectz/raea": {
+   "write": "feature",
+   "last": null,
+   "news": [
+    "why_now"
+   ],
+   "gain": 1575,
+   "total": 8751,
+   "week": 2113,
+   "month": null,
+   "created": "2026-10-18",
+   "license": "",
+   "desc": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.",
+   "release": {
+    "date": "2026-12-31",
+    "title": "raea 0.3.1",
+    "url": "https://github.com/shinyobjectz/raea/releases/tag/v0.3.1"
+   },
+   "hn": null,
+   "install": []
+  },
+  "Panniantong/Agent-Reach": {
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "gain": 1464,
+   "total": 131212,
+   "week": 6938,
+   "month": null,
+   "created": "2026-02-24",
+   "license": "MIT",
+   "desc": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+   "release": null,
+   "hn": null,
+   "install": []
+  },
+  "pingdotgg/t3code": {
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [
+    "why_now"
+   ],
+   "gain": 1464,
+   "total": 118355,
+   "week": null,
+   "month": 34023,
+   "created": "2026-02-08",
+   "license": "MIT",
+   "desc": "The best way to control Claude Code, Codex and more from any computer or phone",
+   "release": {
+    "date": "2026-12-30",
+    "title": "mobile-ios-build/testflight/3.0.0/97c482706b20ea17a8c4202e68bcd420aa7ec893",
+    "url": "https://github.com/pingdotgg/t3code/releases/tag/mobile-ios-build%2Ftestflight%2F3.0.0%2F97c482706b20ea17a8c4202e68bcd420aa7ec893"
+   },
+   "hn": null,
+   "install": []
+  },
+  "obra/superpowers": {
+   "write": "long",
+   "last": null,
+   "news": [],
+   "gain": 584,
+   "total": 346067,
+   "week": null,
+   "month": 18136,
+   "created": "2025-10-09",
+   "license": "MIT",
+   "desc": "An agentic skills framework & software development methodology that works.",
+   "release": null,
+   "hn": null,
+   "install": [
+    "/plugin install superpowers@claude-plugins-official",
+    "/plugin marketplace add obra/superpowers-marketplace",
+    "/plugin install superpowers@superpowers-marketplace"
+   ]
+  },
+  "heydamir/unslop": {
+   "write": "long",
+   "last": null,
+   "news": [],
+   "gain": 393,
+   "total": 35591,
+   "week": null,
+   "month": 11864,
+   "created": "2026-10-29",
+   "license": "CC-BY-4.0",
+   "desc": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
+   "release": null,
+   "hn": null,
+   "install": [
+    "claude plugin install unslop --marketplace heydamir/unslop",
+    "claude plugin marketplace add heydamir/unslop",
+    "claude plugin install unslop@heydamir",
+    "claude plugin install unslop@heydamir --scope project"
+   ]
+  },
+  "nexu-io/openmotion": {
+   "write": "long",
+   "last": null,
+   "news": [],
+   "gain": 284,
+   "total": 21791,
+   "week": null,
+   "month": null,
+   "created": "2026-05-11",
+   "license": "Apache-2.0",
+   "desc": "The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s for YouTube, YouTube Shorts, Instagram Reels, and TikTok. A full-stack agentic vid",
+   "release": null,
+   "hn": null,
+   "install": [
+    "npx skills add nexu-io/openmotion --skill openmotion",
+    "npx skills add nexu-io/openmotion --list",
+    "npx skills add nexu-io/openmotion --skill openmotion-director openmotion-production openmotion-template-to-video openmotion-recreate openmotion-video-to-template"
+   ]
+  },
+  "anthropics/skills": {
+   "write": "long",
+   "last": null,
+   "news": [],
+   "gain": 272,
+   "total": 213764,
+   "week": null,
+   "month": 11869,
+   "created": "2025-09-22",
+   "license": "",
+   "desc": "Public repository for Agent Skills",
+   "release": null,
+   "hn": null,
+   "install": [
+    "/plugin marketplace add anthropics/skills",
+    "/plugin install document-skills@anthropic-agent-skills",
+    "/plugin install example-skills@anthropic-agent-skills"
+   ]
+  },
+  "JuneYaooo/rea-video": {
+   "write": "long",
+   "last": null,
+   "news": [],
+   "gain": 264,
+   "total": 23074,
+   "week": null,
+   "month": null,
+   "created": "2026-10-29",
+   "license": "Apache-2.0",
+   "desc": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代码做的，再告诉你怎么复刻；拆解结果按 VIDEO.md 格式输出。",
+   "release": null,
+   "hn": null,
+   "install": [
+    "claude plugin marketplace add JuneYaooo/rea-video",
+    "claude plugin install rea-video@rea-video",
+    "npx skills add JuneYaooo/rea-video -g -a antigravity -y"
+   ]
+  },
+  "lemomo-ai/lemo-opuscar": {
+   "write": "long",
+   "last": null,
+   "news": [],
+   "gain": 261,
+   "total": 34695,
+   "week": null,
+   "month": 11819,
+   "created": "2026-09-26",
+   "license": "",
+   "desc": "A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Claude Opus 5.5, with no video model. By Lemomo. · 一套用代码做片的风格工具",
+   "release": null,
+   "hn": null,
+   "install": [
+    "claude plugin marketplace add lemomo-ai/lemo-opuscar",
+    "claude plugin install lemo-opuscar@lemolab"
+   ]
+  },
+  "stablyai/orca": {
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [
+    "why_now"
+   ],
+   "gain": 0,
+   "total": 225761,
+   "week": 18635,
+   "month": 78849,
+   "created": "2026-03-17",
+   "license": "MIT",
+   "desc": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+   "release": {
+    "date": "2026-12-31",
+    "title": "v1.4.328",
+    "url": "https://github.com/stablyai/orca/releases/tag/v1.4.328"
+   },
+   "hn": null,
+   "install": []
+  },
+  "ccch1mneyyy/dsh-Go": {
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [
+    "why_now"
+   ],
+   "gain": 0,
+   "total": 85972,
+   "week": 15216,
+   "month": 52290,
+   "created": "2026-10-25",
+   "license": "AGPL-3.0",
+   "desc": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+   "release": {
+    "date": "2026-12-31",
+    "title": "DSH Run 2.4.0-run.1",
+    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.4.0-run.1"
+   },
+   "hn": null,
+   "install": []
+  },
+  "walidboulanouar/freefall": {
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [
+    "why_now"
+   ],
+   "gain": 0,
+   "total": 47701,
+   "week": null,
+   "month": 47701,
+   "created": "2026-12-15",
+   "license": "MIT",
+   "desc": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+   "release": {
+    "date": "2026-12-31",
+    "title": "Freefall v0.6.0",
+    "url": "https://github.com/walidboulanouar/freefall/releases/tag/v0.6.0"
+   },
+   "hn": null,
+   "install": [
+    "pip install -e \".[dev]\""
+   ]
+  },
+  "wrong-nebula/sculta": {
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "gain": 0,
+   "total": 42466,
+   "week": null,
+   "month": 42466,
+   "created": "2026-12-02",
+   "license": "MIT",
+   "desc": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+   "release": {
+    "date": "2026-12-29",
+    "title": "Sculta v0.6.0",
+    "url": "https://github.com/wrong-nebula/sculta/releases/tag/v0.6.0"
+   },
+   "hn": null,
+   "install": []
+  },
+  "Ray-lea/Argus": {
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "gain": 0,
+   "total": 45265,
+   "week": 10896,
+   "month": 40045,
+   "created": "2026-10-12",
+   "license": "AGPL-3.0",
+   "desc": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+   "release": {
+    "date": "2026-12-30",
+    "title": "Argus v0.10.1",
+    "url": "https://github.com/Ray-lea/Argus/releases/tag/v0.10.1"
+   },
+   "hn": null,
+   "install": []
+  },
+  "constantterm/gln": {
+   "write": "long",
+   "last": null,
+   "news": [
+    "talk"
+   ],
+   "gain": 0,
+   "total": 2412,
+   "week": null,
+   "month": null,
+   "created": "2026-12-29",
+   "license": "Apache-2.0",
+   "desc": "",
+   "release": null,
+   "hn": "51102377",
+   "install": []
+  },
+  "xraymemory/shrooms.md": {
+   "write": "long",
+   "last": null,
+   "news": [
+    "talk"
+   ],
+   "gain": 0,
+   "total": 318,
+   "week": null,
+   "month": null,
+   "created": "2026-12-30",
+   "license": "MIT",
+   "desc": "turn on, tune in, clock out. SOUL.md for after work",
+   "release": null,
+   "hn": "51120843",
+   "install": []
+  },
+  "colombo-77/trapman": {
+   "write": "long",
+   "last": null,
+   "news": [
+    "why_now",
+    "talk"
+   ],
+   "gain": 0,
+   "total": 687,
+   "week": null,
+   "month": null,
+   "created": "2026-12-28",
+   "license": "Apache-2.0",
+   "desc": "Endless honeypot maze for AI attack agents",
+   "release": {
+    "date": "2026-12-30",
+    "title": "Trapman 1.0.3",
+    "url": "https://github.com/colombo-77/Trapman/releases/tag/v1.0.3"
+   },
+   "hn": "51102137",
+   "install": []
+  },
+  "kpdyer/dualcoll": {
+   "write": "long",
+   "last": null,
+   "news": [
+    "talk"
+   ],
+   "gain": 0,
+   "total": 113,
+   "week": null,
+   "month": null,
+   "created": "2026-12-29",
+   "license": "MIT",
+   "desc": "The First Collisions for MD5 + SHA-1 and MD5 + SHA-0",
+   "release": null,
+   "hn": "51107070",
+   "install": []
+  }
+ },
+ "families": [
+  {
+   "id": "TelegramMessenger/TinyASR",
+   "total": 2445,
+   "own": 2445,
+   "variants": 0
+  },
+  {
+   "id": "Qwen/Qwen4-35B-A3B",
+   "total": 1884,
+   "own": 569,
+   "variants": 10
+  },
+  {
+   "id": "meta-models/Muse-Glimmer-1.5-30B",
+   "total": 1713,
+   "own": 555,
+   "variants": 9
+  },
+  {
+   "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+   "total": 861,
+   "own": 407,
+   "variants": 5
+  },
+  {
+   "id": "thinkingmachines/Inkling-2-Mini",
+   "total": 842,
+   "own": 82,
+   "variants": 2
+  },
+  {
+   "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "total": 825,
+   "own": 453,
+   "variants": 2
+  },
+  {
+   "id": "openbmb/MiniCPM-o-5_5",
+   "total": 708,
+   "own": 598,
+   "variants": 1
+  },
+  {
+   "id": "sand-ai/MAGI-2",
+   "total": 672,
+   "own": 489,
+   "variants": 2
+  },
+  {
+   "id": "zai-org/GLM-5.4",
+   "total": 661,
+   "own": 608,
+   "variants": 1
+  },
+  {
+   "id": "tencent/Hy4.1-flash",
+   "total": 550,
+   "own": 449,
+   "variants": 1
+  }
+ ],
+ "small": [
+  "LoyalAI/loyal-6gb",
+  "davidondrej/DeepSeek-V4.1-Flash-1214-Cloudroom-GGUF",
+  "pengsonal/DeepSeek-V4-All-Devices-GGUF",
+  "inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1"
+ ],
+ "others": [
+  "Lightricks/LTX-2.5",
+  "facebook/stem-fission",
+  "inclusionAI/LLaDA3.0-Live",
+  "subash/H3-Vanish-Anything",
+  "MiniMaxAI/MiniMax-H3"
+ ],
+ "models": {
+  "TelegramMessenger/TinyASR": {
+   "weights_gb": 10.1,
+   "q4_gb": 0,
+   "license": "apache-2.0",
+   "params": null,
+   "created": "2026-12-17",
+   "base": null,
+   "gated": false,
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "score": 2445,
+   "rank": 1,
+   "task": "automatic-speech-recognition",
+   "hn": null,
+   "thread": null
+  },
+  "Qwen/Qwen4-35B-A3B": {
+   "weights_gb": 113.6,
+   "q4_gb": 35.2,
+   "license": "apache-2.0",
+   "params": 56823261843,
+   "created": "2026-12-03",
+   "base": null,
+   "gated": false,
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "score": 569,
+   "rank": 5,
+   "task": "image-text-to-text",
+   "hn": "51042829",
+   "thread": "Qwen/Qwen4-35B-A3B#208"
+  },
+  "meta-models/Muse-Glimmer-1.5-30B": {
+   "weights_gb": 59.6,
+   "q4_gb": 0,
+   "license": "apache-2.0",
+   "params": 29776626688,
+   "created": "2026-12-10",
+   "base": null,
+   "gated": false,
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "score": 555,
+   "rank": 6,
+   "task": "image-text-to-text",
+   "hn": "51042829",
+   "thread": null
+  },
+  "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+   "weights_gb": 510.3,
+   "q4_gb": 0,
+   "license": "mit",
+   "params": 763205315794,
+   "created": "2026-12-12",
+   "base": null,
+   "gated": false,
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "score": 407,
+   "rank": 12,
+   "task": "image-text-to-text",
+   "hn": "51079145",
+   "thread": null
+  },
+  "thinkingmachines/Inkling-2-Mini": {
+   "weights_gb": 19.5,
+   "q4_gb": 0,
+   "license": "apache-2.0",
+   "params": 26388646440,
+   "created": "2026-11-17",
+   "base": "thinkingmachines/Inkling-2-Mini-Base",
+   "gated": false,
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "score": 82,
+   "rank": 61,
+   "task": "image-text-to-text",
+   "hn": "51063549",
+   "thread": null
+  },
+  "mistralai/NemoChonk-Nano-95B-A7B-Preview": {
+   "weights_gb": 63.3,
+   "q4_gb": 0,
+   "license": "mistral-5-ecosystem-open-weight-license",
+   "params": null,
+   "created": "2026-12-16",
+   "base": null,
+   "gated": false,
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "score": 453,
+   "rank": 9,
+   "task": "image-text-to-text",
+   "hn": null,
+   "thread": "mistralai/NemoChonk-Nano-95B-A7B-Preview#71"
+  },
+  "openbmb/MiniCPM-o-5_5": {
+   "weights_gb": 71.9,
+   "q4_gb": 42.3,
+   "license": "apache-2.0",
+   "params": 35944829138,
+   "created": "2026-12-28",
+   "base": null,
+   "gated": false,
+   "write": "feature",
+   "last": null,
+   "news": [
+    "talk"
+   ],
+   "score": 598,
+   "rank": 4,
+   "task": "any-to-any",
+   "hn": null,
+   "thread": "openbmb/MiniCPM-o-5_5#6"
+  },
+  "sand-ai/MAGI-2": {
+   "weights_gb": 965.1,
+   "q4_gb": 0,
+   "license": "magi-model-community-license",
+   "params": 482259460480,
+   "created": "2026-12-20",
+   "base": null,
+   "gated": false,
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "score": 489,
+   "rank": 7,
+   "task": "text-to-video",
+   "hn": null,
+   "thread": null
+  },
+  "zai-org/GLM-5.4": {
+   "weights_gb": 780.2,
+   "q4_gb": 0,
+   "license": "other",
+   "params": 753985860610,
+   "created": "2026-12-01",
+   "base": null,
+   "gated": false,
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "score": 608,
+   "rank": 3,
+   "task": "text-generation",
+   "hn": null,
+   "thread": null
+  },
+  "tencent/Hy4.1-flash": {
+   "weights_gb": 440.5,
+   "q4_gb": 0,
+   "license": "tencent-hy-license",
+   "params": 220257630765,
+   "created": "2026-12-22",
+   "base": null,
+   "gated": false,
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "score": 449,
+   "rank": 10,
+   "task": "image-text-to-text",
+   "hn": "51053113",
+   "thread": null
+  },
+  "LoyalAI/loyal-6gb": {
+   "weights_gb": 6.2,
+   "q4_gb": 0,
+   "license": "apache-2.0",
+   "params": null,
+   "created": "2026-12-16",
+   "base": "Qwen/Qwen3.8-27B",
+   "gated": false,
+   "orig_gb": 55.6,
+   "write": "long",
+   "last": null,
+   "news": [],
+   "score": 186,
+   "rank": 23,
+   "task": "text-generation",
+   "hn": null,
+   "thread": null
+  },
+  "davidondrej/DeepSeek-V4.1-Flash-1214-Cloudroom-GGUF": {
+   "weights_gb": 8.5,
+   "q4_gb": 0,
+   "license": "mit",
+   "params": null,
+   "created": "2026-12-21",
+   "base": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+   "gated": false,
+   "orig_gb": 1526.4,
+   "write": "short",
+   "last": "2026-12-30",
+   "news": [],
+   "score": 83,
+   "rank": 60,
+   "task": "image-text-to-text",
+   "hn": null,
+   "thread": null
+  },
+  "pengsonal/DeepSeek-V4-All-Devices-GGUF": {
+   "weights_gb": 2.3,
+   "q4_gb": 8.6,
+   "license": "mixed-mit-apache-2.0",
+   "params": null,
+   "created": "2026-12-24",
+   "base": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+   "gated": false,
+   "orig_gb": null,
+   "write": "long",
+   "last": null,
+   "news": [],
+   "score": 74,
+   "rank": 66,
+   "task": "text-generation",
+   "hn": null,
+   "thread": null
+  },
+  "inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1": {
+   "weights_gb": 1.7,
+   "q4_gb": 0.6,
+   "license": "apache-2.0",
+   "params": 873438784,
+   "created": "2026-12-24",
+   "base": "ATH-MaaS/OvisOCR3",
+   "gated": false,
+   "orig_gb": 1.7,
+   "write": "long",
+   "last": null,
+   "news": [],
+   "score": 72,
+   "rank": 69,
+   "task": "image-text-to-text",
+   "hn": null,
+   "thread": null
+  },
+  "Lightricks/LTX-2.5": {
+   "weights_gb": 200.9,
+   "q4_gb": 0,
+   "license": "ltx-2.x-community-license-agreement",
+   "params": null,
+   "created": "2026-07-23",
+   "base": null,
+   "gated": true,
+   "write": "long",
+   "last": "2026-12-29",
+   "news": [],
+   "score": 380,
+   "rank": 14,
+   "task": "image-to-video",
+   "hn": null,
+   "thread": null
+  },
+  "facebook/stem-fission": {
+   "weights_gb": 1.6,
+   "q4_gb": 0,
+   "license": "mit",
+   "params": null,
+   "created": "2026-12-24",
+   "base": null,
+   "gated": false,
+   "write": "long",
+   "last": null,
+   "news": [],
+   "score": 182,
+   "rank": 24,
+   "task": "audio-to-audio",
+   "hn": null,
+   "thread": null
+  },
+  "inclusionAI/LLaDA3.0-Live": {
+   "weights_gb": 22.1,
+   "q4_gb": 0,
+   "license": "apache-2.0",
+   "params": null,
+   "created": "2026-12-28",
+   "base": null,
+   "gated": false,
+   "write": "long",
+   "last": null,
+   "news": [],
+   "score": 122,
+   "rank": 39,
+   "task": "text-to-speech",
+   "hn": null,
+   "thread": null
+  },
+  "subash/H3-Vanish-Anything": {
+   "weights_gb": 0.6,
+   "q4_gb": 0,
+   "license": "minimax-h3-community-license",
+   "params": null,
+   "created": "2026-12-27",
+   "base": "MiniMaxAI/MiniMax-H3",
+   "gated": false,
+   "write": "long",
+   "last": null,
+   "news": [],
+   "score": 115,
+   "rank": 42,
+   "task": "video-to-video",
+   "hn": null,
+   "thread": null
+  },
+  "MiniMaxAI/MiniMax-H3": {
+   "weights_gb": 498.3,
+   "q4_gb": 0,
+   "license": "minimax-h3-community-license-agreement",
+   "params": 33122992896,
+   "created": "2026-07-28",
+   "base": null,
+   "gated": false,
+   "write": "long",
+   "last": null,
+   "news": [],
+   "score": 93,
+   "rank": 50,
+   "task": "image-text-to-video",
+   "hn": null,
+   "thread": null
+  }
+ },
+ "papers_pick": [
+  "2612.45409",
+  "2612.44245",
+  "2612.43788",
+  "2612.45443",
+  "2612.43893",
+  "2612.45348",
+  "2612.47147"
+ ],
+ "past": {
+  "issues": [
+   "hn:51023701",
+   "hn:51042083",
+   "hn:51093851",
+   "hn:51102377",
+   "hn:51107070",
+   "post:/posts/Enderchef/730316182330183",
+   "post:/posts/SeaWolf-AI/870342300947100",
+   "post:/posts/darkc0de/275632578318413",
+   "thread:Qwen/Qwen4-35B-A3B#208",
+   "thread:inclusionAI/Ling-3.3-flash#4",
+   "thread:mistralai/NemoChonk-Nano-95B-A7B-Preview#71",
+   "thread:tencent/Hy4.1-flash#3"
+  ],
+  "picks": [
+   "hn:51093851",
+   "model:FermionResearch/Neutrino-2",
+   "model:TelegramMessenger/TinyASR",
+   "model:meta-models/Muse-Glimmer-1.5-30B",
+   "model:neuphonic/neutts-mini-1",
+   "post:/posts/darkc0de/275632578318413",
+   "repo:0x0funky/agent-sprite-forge",
+   "repo:kalil0321/reverse-api-engineer",
+   "repo:mattpocock/skills",
+   "repo:opendatalab/MinerU",
+   "thread:Qwen/Qwen4-35B-A3B#208",
+   "thread:mistralai/NemoChonk-Nano-95B-A7B-Preview#71"
+  ],
+  "cover": {
+   "github": [
+    "일하는",
+    "요령을",
+    "설치"
+   ],
+   "hf": [
+    "판단하고",
+    "확률도",
+    "알린다"
+   ]
+  }
+ },
+ "papers_mode": "daily",
+ "papers_days": [
+  "2026-12-30"
+ ],
+ "papers": {
+  "2612.45409": {
+   "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+   "up": 87
+  },
+  "2612.44245": {
+   "title": "When Agents Can Rewrite Model Weights",
+   "up": 84
+  },
+  "2612.43788": {
+   "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+   "up": 45
+  },
+  "2612.45443": {
+   "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
+   "up": 34
+  },
+  "2612.43893": {
+   "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+   "up": 32
+  },
+  "2612.45348": {
+   "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
+   "up": 22
+  },
+  "2612.47147": {
+   "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+   "up": 20
+  },
+  "2612.43752": {
+   "title": "One Trajectory, Many Worlds: Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering",
+   "up": 20
+  },
+  "2612.46746": {
+   "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+   "up": 16
+  },
+  "2612.37570": {
+   "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
+   "up": 16
+  },
+  "2612.45943": {
+   "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+   "up": 12
+  },
+  "2612.32781": {
+   "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
+   "up": 12
+  },
+  "2612.41409": {
+   "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+   "up": 10
+  },
+  "2612.44936": {
+   "title": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search",
+   "up": 10
+  },
+  "2612.46239": {
+   "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+   "up": 9
+  },
+  "2612.46990": {
+   "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+   "up": 9
+  },
+  "2612.46632": {
+   "title": "FlashLVSM: A Constant-Time View-Synthesis Transformer",
+   "up": 8
+  },
+  "2612.46997": {
+   "title": "PwP: Panoramas without Panoramas: Camera-Controlled 360^circ Video from Any View via Perspective-Only Adaptation",
+   "up": 8
+  },
+  "2612.47029": {
+   "title": "ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection",
+   "up": 7
+  },
+  "2612.40754": {
+   "title": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
+   "up": 7
+  },
+  "2612.46070": {
+   "title": "TFM-Rank: Efficient In-Context Learning to Rank with Tabular Foundation Models",
+   "up": 6
+  },
+  "2612.40603": {
+   "title": "GRAM: Geometric Relational Action Model for Robotic Manipulation",
+   "up": 6
+  },
+  "2612.39754": {
+   "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+   "up": 5
+  },
+  "2612.46308": {
+   "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+   "up": 5
+  },
+  "2612.45377": {
+   "title": "PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents",
+   "up": 4
+  },
+  "2612.45362": {
+   "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
+   "up": 3
+  },
+  "2612.43363": {
+   "title": "Human-Centered Reinforcement Learning",
+   "up": 3
+  },
+  "2612.45578": {
+   "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
+   "up": 2
+  },
+  "2612.42257": {
+   "title": "SLALOM: Streaming Localization And Long-term Object Mapping from Video",
+   "up": 2
+  },
+  "2612.46915": {
+   "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+   "up": 2
+  },
+  "2609.35806": {
+   "title": "From Lexical Baselines to Agentic Retrieval-Augmented Generation: Structured Skill and Responsibility-Level Extraction with the SFIA Framework",
+   "up": 2
+  },
+  "2612.43639": {
+   "title": "PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps",
+   "up": 1
+  },
+  "2612.43785": {
+   "title": "Variance Reduction in LLM Evaluation via Unbiased Adaptive Allocation",
+   "up": 1
+  },
+  "2612.47064": {
+   "title": "Discovering Efficient Formulas from Code World Models",
+   "up": 1
+  },
+  "2606.31093": {
+   "title": "Omni-Flow: A Decoupled Inference Framework for Compound Multimodal Models",
+   "up": 0
+  },
+  "2612.45986": {
+   "title": "Density of positive metric entropy in convex billiards",
+   "up": 0
+  }
+ },
+ "spaces": {
+  "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora": {
+   "score": 149,
+   "about": "Wan2.2 14B Custom Lora,Fast Options, ZeroGPU cost, settings profiles"
+  },
+  "mrfakename/tinyasr": {
+   "score": 62,
+   "about": "Live speech to text in 70+ languages, in your browser"
+  },
+  "PGausL/Qwen-Image-Edit-Rapid-AIO-Loras-Experimental": {
+   "score": 55,
+   "about": "Demo of the Collection of Qwen Image Edit LoRAs"
+  },
+  "Tbill7787/wan2-2-i2v-v3jm": {
+   "score": 52,
+   "about": "Wan2.2 14B Fast Preview [NEW]"
+  },
+  "Zenx122/Krea2T-Revamped": {
+   "score": 52,
+   "about": "Edit one image from a prompt. Keep the look consistent."
+  },
+  "TelperionAI/capabilities-index": {
+   "score": 48,
+   "about": "Interactive AI capability & memory index (v0.4-preview)"
+  },
+  "rafaelcaricio/portrait-acting-studio": {
+   "score": 46,
+   "about": "Animate a 3D portrait with Hybrid Track 4 in your browser"
+  },
+  "codepawl/simready-glb-viewer": {
+   "score": 39,
+   "about": "Browse and orbit 2,595 web-ready SimReady models"
+  }
+ },
+ "posts": {},
+ "threads": {
+  "Qwen/Qwen4-35B-A3B#208": {
+   "title": "[Bug] Qwen4-35B-A3B: Thinking mode (low/high/xhigh) consistently rewrites /YYYY/MM/DD/ URL paths to /YYYY-MM-DD/ in tool calls & chat",
+   "react": 0,
+   "comments": 14,
+   "date": "2026-12-26"
+  },
+  "mistralai/NemoChonk-Nano-95B-A7B-Preview#71": {
+   "title": "A very good model, but it gets stuck in thinking cicles",
+   "react": 9,
+   "comments": 11,
+   "date": "2026-12-23"
+  },
+  "mistralai/NemoChonk-Nano-95B-A7B-Preview#68": {
+   "title": "Long agentic sessions: the model copies its previous turn's reasoning verbatim and repeats the same tool calls (only stops when reasoning history is dropped)",
+   "react": 5,
+   "comments": 3,
+   "date": "2026-12-22"
+  },
+  "openbmb/MiniCPM-o-5_5#6": {
+   "title": "Best",
+   "react": 6,
+   "comments": 5,
+   "date": "2026-12-30"
+  },
+  "openbmb/MiniCPM-o-5_5#2": {
+   "title": "Computer use capabilities?",
+   "react": 6,
+   "comments": 2,
+   "date": "2026-12-29"
+  },
+  "sand-ai/MAGI-2#1": {
+   "title": "Any plans to release a smaller version for consumer GPUs?",
+   "react": 22,
+   "comments": 3,
+   "date": "2026-12-28"
+  },
+  "sand-ai/MAGI-2#3": {
+   "title": "THANKS TEAM SAND-AI",
+   "react": 17,
+   "comments": 1,
+   "date": "2026-12-28"
+  },
+  "zai-org/GLM-5.4#9": {
+   "title": "GLM-5.4-30B",
+   "react": 9,
+   "comments": 1,
+   "date": "2026-12-24"
+  },
+  "tencent/Hy4.1-flash#3": {
+   "title": "Where's real benchmark info",
+   "react": 9,
+   "comments": 1,
+   "date": "2026-12-24"
+  }
+ },
+ "hn": {
+  "51120843": {
+   "title": "Shrooms.md – recreational drugs for your agent",
+   "link": "https://github.com/xraymemory/shrooms.md",
+   "points": 298,
+   "comments": 97,
+   "date": "2026-12-30"
+  },
+  "51102137": {
+   "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+   "link": "https://github.com/colombo-77/trapman",
+   "points": 185,
+   "comments": 48,
+   "date": "2026-12-29"
+  },
+  "51079145": {
+   "title": "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10",
+   "link": "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/",
+   "points": 73,
+   "comments": 8,
+   "date": "2026-12-27"
+  },
+  "51042829": {
+   "title": "Local daily drivers – Qwen 4 35B-A3B and Muse Glimmer 1.5",
+   "link": "https://devnull.land/qwen4-glimmer-dec",
+   "points": 70,
+   "comments": 18,
+   "date": "2026-12-24"
+  },
+  "51107070": {
+   "title": "The First Collisions for MD5 + SHA-1 and MD5 + SHA-0",
+   "link": "https://github.com/kpdyer/dualcoll",
+   "points": 165,
+   "comments": 22,
+   "date": "2026-12-29"
+  },
+  "51102377": {
+   "title": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+   "link": "https://github.com/constantterm/gln",
+   "points": 333,
+   "comments": 218,
+   "date": "2026-12-29"
+  },
+  "51053113": {
+   "title": "Hy4.1 Flash",
+   "link": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+   "points": 198,
+   "comments": 66,
+   "date": "2026-12-25"
+  },
+  "51063549": {
+   "title": "Taming Reward Seeking in Inkling 2 Small and Mini",
+   "link": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+   "points": 170,
+   "comments": 29,
+   "date": "2026-12-26"
+  }
+ },
+ "hot_issues": [],
+ "watch": {
+  "morluto/rea": 517109,
+  "DietrichGebert/ponytail": 222631,
+  "anthropics/skills": 213764,
+  "garrytan/gstack": 146571,
+  "Leonxlnx/taste-skill": 135447,
+  "pbakaus/impeccable": 133921,
+  "addyosmani/agent-skills": 127579,
+  "paperclipai/paperclip": 125698,
+  "heygen-com/hyperframes": 117019,
+  "tt-a1i/archify": 115886,
+  "nexu-io/open-design": 114144,
+  "career-ops-hq/career-ops": 91777,
+  "mvanhorn/last30days-skill": 89017,
+  "blader/humanizer": 86057,
+  "cathrynlavery/diagram-design": 84875,
+  "ComposioHQ/awesome-claude-skills": 82528,
+  "coreyhaines31/marketingskills": 69869,
+  "emilkowalski/skills": 69427,
+  "alibaba/open-code-review": 62386,
+  "K-Dense-AI/scientific-agent-skills": 62233,
+  "hesreallyhim/awesome-claude-code": 61108,
+  "sickn33/agentic-awesome-skills": 56025,
+  "CherryHQ/cherry-studio": 54983,
+  "VoltAgent/awesome-openclaw-skills": 54528,
+  "reactive-resume/reactive-resume": 47086,
+  "wshobson/agents": 44284,
+  "github/awesome-copilot": 42567,
+  "alchaincyf/nuwa-skill": 41643,
+  "virgiliojr94/book-to-skill": 41354,
+  "VoltAgent/claude-code-skills": 38727,
+  "davila7/claude-code-templates": 35342,
+  "lemomo-ai/lemo-opuscar": 34695,
+  "topoteretes/cognee": 34324,
+  "alchaincyf/huashu-design": 33054,
+  "googleworkspace/cli": 32984,
+  "alirezarezvani/claude-skills": 31798,
+  "yikart/AiToEarn": 31438,
+  "NVIDIA/SkillSpector": 31248,
+  "citrolabs/ego-lite": 30627,
+  "Vincentwei1021/video-shotcraft": 30000,
+  "phuryn/pm-skills": 29134,
+  "OthmanAdi/planning-with-files": 28887,
+  "JimLiu/baoyu-skills": 28852,
+  "google/elephant-goldfish-model": 28739,
+  "agentskills/agentskills": 28562,
+  "titanwings/distilly": 27542,
+  "pascalorg/editor": 27117,
+  "latent-spaces/brag": 25302,
+  "KKKKhazix/khazix-skills": 24982,
+  "JuneYaooo/rea-video": 23074,
+  "eclipse-theia/theia": 21862,
+  "nexu-io/openmotion": 21791,
+  "microsoft/SkillOpt": 20410,
+  "gamedev-skills/awesome-gamedev-agent-skills": 19516,
+  "kajisho5/ffmpeg-skill": 19322,
+  "erkamyaman/rust-anything": 18883,
+  "dreammis/social-auto-upload": 17943,
+  "AgriciDaniel/claude-obsidian": 17414,
+  "kubesphere/kubesphere": 17108,
+  "alibaba/zvec": 16377,
+  "Leonxlnx/cinetic": 16338,
+  "eigent-ai/eigent": 16095,
+  "doorlessai/stickman-video-director": 15664,
+  "krillinai/OpenCreator": 15243,
+  "0x0funky/agent-sprite-forge": 14693,
+  "patch-gg/pixelfx": 14623,
+  "PopostAI/popost": 13650,
+  "tw93/Kami": 13341,
+  "Jakeschincariol/replica-skill": 13314,
+  "AgriciDaniel/claude-ads": 12199,
+  "miqdadbadjuber/anti-slop": 12114,
+  "Agents365-ai/drawio-skill": 11541,
+  "tradermonty/claude-trading-skills": 11472,
+  "aden-hive/hive": 11258,
+  "mutonby/openshorts": 11004,
+  "alchaincyf/zhangxuefeng-skill": 10968,
+  "anbeime/skill": 10892,
+  "ScrapeCreators/social-media-research-skills": 10442,
+  "arjun988/blender-skills": 10402,
+  "kaankiziltug/logo-design-skill": 10398,
+  "backnotprop/pstack": 10207,
+  "Gentleman-Programming/gentle-ai": 10168,
+  "zenstory-ai/oh-story": 10066,
+  "sergebulaev/linkedin-skills": 9590,
+  "alchaincyf/huashu-art-motion": 9321,
+  "trailofbits/skills": 9234,
+  "Oldcircle/geo-sleuth": 9223,
+  "mvschwarz/openrig": 9216,
+  "gosom/google-maps-scraper": 9068,
+  "jnMetaCode/superpowers-zh": 8790,
+  "ningzimu/codex-ppt-skill": 8753,
+  "shinyobjectz/raea": 8751,
+  "EL4CTEO/fast-anything": 8692,
+  "thinkrail/thinkrail": 8662,
+  "EL4CTEO/blender-skills": 8493,
+  "YaoApp/yao": 8420,
+  "xingkongliang/skills-manager": 8336,
+  "xixu-me/xget": 8222,
+  "nexu-io/opengame": 8164,
+  "gepa-ai/gepa": 8060,
+  "thedotmack/claude-mem": 124665,
+  "KnowifyLab/Understand-Anything": 98421,
+  "code-yeongyu/oh-my-openagent": 71675,
+  "ayghri/i-have-adhd": 68247,
+  "obsidianmd/obsidian-skills": 60302,
+  "elementalsouls/Claude-BugHunter": 41340,
+  "nanocoai/nanoclaw": 31373,
+  "teng-lin/notebooklm-py": 20694,
+  "nidhinjs/prompt-master": 17609,
+  "travisvn/awesome-claude-skills": 16242,
+  "yusufkaraaslan/Skill_Seekers": 15583,
+  "Orchestra-Research/AI-Research-SKILLs": 15545,
+  "NevaMind-AI/memU": 14699,
+  "Jakeschincariol/day-trader-skill": 13889,
+  "SnailSploit/Claude-Red": 13742,
+  "Ryze-AI-Adgent/open-seo-mcp-claude-skills": 13227,
+  "Jeffallan/claude-skills": 12847,
+  "Ryze-AI-Adgent/marketing-engineering-skills": 10293,
+  "WenyuChiou/awesome-agentic-ai-zh": 9431,
+  "deanpeters/Product-Manager-Skills": 8506,
+  "doorlessai/explainer-video": 7986,
+  "alchaincyf/darwin-skill": 7533,
+  "Jakeschincariol/founder-skill": 7415,
+  "QingYunA/answer-me-with-html": 7225,
+  "conorbronsdon/avoid-ai-writing": 7120,
+  "browser-act/skills": 6511,
+  "zenstory-ai/drama-skills": 6507,
+  "Appllama/appllama-skills": 6492,
+  "ikaijua/Awesome-AITools": 6484,
+  "scenario-labs/skills": 6225,
+  "michael-denyer/pstack-claude": 5956,
+  "mcncarl/yichen-skills": 5628,
+  "zenbu-labs/terminal-browser": 5533,
+  "erkamyaman/unslop-anything": 5422,
+  "liustack/modlens": 5244,
+  "Jakeschincariol/linkedin-agent-skill": 5109,
+  "oil-oil/oil-ui": 4978,
+  "wondelai/skills": 4797,
+  "artemnovitckii/claude-animation-skills": 4616,
+  "zhuyansen/awesome-claude-video-skills": 4527,
+  "NiazMorshed2007/reanimate": 4522,
+  "nowork-studio/notfair-plugin": 4463,
+  "rebelytics/one-skill-to-rule-them-all": 4309,
+  "Ar9av/obsidian-wiki": 4193,
+  "parcadei/Continuous-Claude-v3": 3965,
+  "alchaincyf/huashu-motion": 3959,
+  "iart-ai/motion-skills": 3948,
+  "davepoon/buildwithclaude": 3920,
+  "geekjourneyx/md2wechat-skill": 3885,
+  "UnderleveledBuilder/awesome-short-drama-skills": 3830,
+  "glitternetwork/pinme": 3766,
+  "Natively-AI-assistant/natively-cluely-ai-assistant": 3632,
+  "DozenTwelve/Papermorph": 3549,
+  "codeaashu/claude-code": 3487,
+  "oil-oil/oil-motion": 3449,
+  "caru-ini/stack-diagram": 3418,
+  "plugin87/ux-ui-agent-skills": 3406,
+  "Aaryan1524/Visualize": 3395,
+  "addyosmani/web-quality-skills": 3384,
+  "rohitg00/pro-workflow": 2997,
+  "Mahanaicoach/google-maps-scraper-kit": 2939,
+  "Jakeschincariol/trader-skill": 2828,
+  "EricJujianZou/rederive": 2810,
+  "fengyiqicoder/awesome-fable-5.2": 2758,
+  "Illyism/seo-skills": 2744,
+  "mankidev/antialgorithm": 2697,
+  "romainsimon/paperasse": 2690,
+  "cbrock84/headcount": 2670,
+  "shanraisshan/claude-code-best-practice": 77105,
+  "wanshuiyin/Auto-claude-code-research-in-sleep": 21530,
+  "zebbern/claude-code-guide": 4766,
+  "jangviktor-web/nihaixia": 4650,
+  "ljagiello/ctf-skills": 3955,
+  "wesammustafa/Claude-Code-Quest": 3792,
+  "ciembor/agent-rules-books": 3592,
+  "amElnagdy/delegate-skills": 2985,
+  "rohitg00/awesome-claude-code-toolkit": 2956,
+  "Weizhena/Deep-Research-skills": 2816,
+  "alchaincyf/huashu-skills": 2501,
+  "JuneYaooo/nihaisha-nishi-tcm": 2356,
+  "nexscope-ai/eCommerce-Skills": 2000,
+  "a5c-ai/babysitter": 1982,
+  "pedrohcgs/claude-code-my-workflow": 1829,
+  "mex-memory/mex": 1821,
+  "alookai/alook": 1721,
+  "openonion/connectonion": 1581,
+  "JuneYaooo/gpt-image2-ppt-skills": 1577,
+  "zenstory-ai/novel-to-game": 1490,
+  "JayPokale/Chisle": 1411,
+  "specstoryai/getspecstory": 1403,
+  "alchaincyf/x-mentor-skill": 1392,
+  "modu-ai/moai-adk": 1285,
+  "microsoft/power-platform-skills": 1275,
+  "jiweiyeah/Skills-Manager": 1082,
+  "sno-ai/sno-station": 1042,
+  "alchaincyf/steve-jobs-skill": 1007,
+  "alchaincyf/huashu-md-html": 968,
+  "laolaoshiren/claude-code-skills-zh": 954,
+  "gosuda/The-Dalcom-Skills": 946,
+  "agiwhitelist/auteur": 945,
+  "sno-ai/agent-skills": 892,
+  "23blocks-OS/ai-maestro": 878,
+  "keskinonur/claude-code-ios-dev-guide": 877,
+  "bitwize-music-studio/claude-ai-music-skills": 815,
+  "decebals/claude-code-java": 793,
+  "mliu98/awesome-human-distillation": 767,
+  "ilyautov/humanizer-ru": 737,
+  "karanb192/awesome-claude-skills": 650,
+  "nWave-ai/nWave": 645,
+  "coldteadotai/abide": 641,
+  "alchaincyf/elon-musk-skill": 614,
+  "levnikolaevich/claude-code-skills": 601,
+  "shanraisshan/claude-code-hooks": 586,
+  "oliver-kriska/claude-elixir-phoenix": 584,
+  "sunchaokun/PPT-Design-Skill": 570,
+  "tzachbon/smart-ralph": 568,
+  "nuwa-skills/awesome-nuwa": 566,
+  "me2resh/apexyard": 558,
+  "gcpdev/llm-council-skill": 535,
+  "LukasNiessen/terrashark": 532,
+  "alchaincyf/huashu-report": 527,
+  "AlpacaLabsLLC/skills-for-architects": 523,
+  "mxyhi/ok-skills": 523,
+  "StarKnightt/world-taste": 511,
+  "VikashLoomba/copilot-mcp": 507,
+  "JuneYaooo/teacher-to-skills": 507,
+  "alchaincyf/huashu-excel": 504,
+  "kharmanskyi/open-steps": 493,
+  "BrianRWagner/ai-marketing-skills": 490,
+  "jabrena/plinth": 475,
+  "JuneYaooo/social-account-doctor": 468,
+  "billy-enrizky/openbrowser-ai": 466,
+  "seyedehsanhadi/sloptrim": 462,
+  "dryforge-ai/dryforge-plugin": 460,
+  "hypnguyen1209/offensive-claude": 442,
+  "baidu-netdisk/bdpan-storage": 442,
+  "arvindrk/extract-design-system": 438,
+  "alchaincyf/munger-skill": 426,
+  "ombulabs/claude-code_rails-upgrade-skill": 420,
+  "syahiidkamil/AI-Agent-Software-Engineer-Atlas": 413,
+  "motiful/product-shots": 409,
+  "OneMoh/html-explainer": 400,
+  "haddock-development/claude-reflect-system": 389,
+  "giuseppe-trisciuoglio/developer-kit": 384,
+  "kazukinagata/shinkoku": 377,
+  "justxor/claude-code-pro-course": 363
+ },
+ "trail": {
+  "repos": {
+   "cursor/plugins": {
+    "rank": 1,
+    "prev": null,
+    "days": 1
+   },
+   "0x0funky/agent-sprite-forge": {
+    "rank": 2,
+    "prev": 2,
+    "days": 5
+   },
+   "HeyPuter/everything": {
+    "rank": 3,
+    "prev": 11,
+    "days": 4
+   },
+   "BitterSecurity/Decepticon": {
+    "rank": 4,
+    "prev": 1,
+    "days": 3
+   },
+   "mattpocock/skills": {
+    "rank": 5,
+    "prev": 10,
+    "days": 2
+   },
+   "BaaRai/ARTEX": {
+    "rank": 6,
+    "prev": 5,
+    "days": 3
+   },
+   "morluto/rea": {
+    "rank": 7,
+    "prev": 6,
+    "days": 4
+   },
+   "shinyobjectz/raea": {
+    "rank": 8,
+    "prev": null,
+    "days": 1
+   },
+   "Panniantong/Agent-Reach": {
+    "rank": 9,
+    "prev": 4,
+    "days": 4
+   },
+   "pingdotgg/t3code": {
+    "rank": 10,
+    "prev": 7,
+    "days": 2
+   },
+   "physicsdolphin/nv-uefi-unlocker": {
+    "rank": 11,
+    "prev": 27,
+    "days": 2
+   },
+   "togg53192-cmd/jailbreaks": {
+    "rank": 12,
+    "prev": null,
+    "days": 1
+   },
+   "pbakaus/impeccable": {
+    "rank": 13,
+    "prev": 23,
+    "days": 4
+   },
+   "thisnick/agent-wechat": {
+    "rank": 14,
+    "prev": 3,
+    "days": 4
+   },
+   "NousResearch/hermes-agent": {
+    "rank": 15,
+    "prev": 34,
+    "days": 2
+   },
+   "DietrichGebert/ponytail": {
+    "rank": 16,
+    "prev": 18,
+    "days": 4
+   },
+   "sindresorhus/awesome": {
+    "rank": 17,
+    "prev": null,
+    "days": 1
+   },
+   "heygen-com/hyperframes": {
+    "rank": 18,
+    "prev": 17,
+    "days": 4
+   },
+   "VoltAgent/awesome-design-md": {
+    "rank": 19,
+    "prev": 13,
+    "days": 2
+   },
+   "infiniflow/ragflow": {
+    "rank": 20,
+    "prev": null,
+    "days": 1
+   },
+   "yushui2022/Moltskin-Browser": {
+    "rank": 21,
+    "prev": 25,
+    "days": 3
+   },
+   "Leonxlnx/cinetic": {
+    "rank": 22,
+    "prev": 19,
+    "days": 4
+   },
+   "obra/superpowers": {
+    "rank": 23,
+    "prev": 22,
+    "days": 5
+   },
+   "firecrawl/firecrawl": {
+    "rank": 24,
+    "prev": null,
+    "days": 1
+   },
+   "tt-a1i/archify": {
+    "rank": 25,
+    "prev": 32,
+    "days": 4
+   },
+   "OpenBMB/VoxCPM": {
+    "rank": 26,
+    "prev": 12,
+    "days": 3
+   },
+   "opendatalab/MinerU": {
+    "rank": 27,
+    "prev": 9,
+    "days": 4
+   },
+   "paperclipai/paperclip": {
+    "rank": 28,
+    "prev": null,
+    "days": 1
+   },
+   "Leonxlnx/taste-skill": {
+    "rank": 29,
+    "prev": 31,
+    "days": 4
+   },
+   "PopostAI/popost": {
+    "rank": 30,
+    "prev": 15,
+    "days": 4
+   },
+   "coreyhaines31/marketingskills": {
+    "rank": 31,
+    "prev": 37,
+    "days": 2
+   },
+   "heydamir/unslop": {
+    "rank": 32,
+    "prev": null,
+    "days": 1
+   },
+   "cheaper-inference/OmniRoute": {
+    "rank": 33,
+    "prev": null,
+    "days": 1
+   },
+   "superplanehq/superplane": {
+    "rank": 34,
+    "prev": null,
+    "days": 1
+   },
+   "bytedance/deer-flow": {
+    "rank": 35,
+    "prev": 28,
+    "days": 2
+   },
+   "blader/humanizer": {
+    "rank": 36,
+    "prev": 36,
+    "days": 4
+   },
+   "KnifeLemon/Filee": {
+    "rank": 37,
+    "prev": 26,
+    "days": 2
+   },
+   "msitarzewski/agency-agents": {
+    "rank": 38,
+    "prev": 38,
+    "days": 2
+   },
+   "anhao/ai-pose-gallery-zh": {
+    "rank": 39,
+    "prev": 30,
+    "days": 4
+   },
+   "jub0t/Concat": {
+    "rank": 40,
+    "prev": null,
+    "days": 1
+   }
+  },
+  "models": {
+   "TelegramMessenger/TinyASR": {
+    "rank": 1,
+    "prev": 3,
+    "days": 5
+   },
+   "Qwen/Qwen4-35B-A3B": {
+    "rank": 2,
+    "prev": 2,
+    "days": 5
+   },
+   "meta-models/Muse-Glimmer-1.5-30B": {
+    "rank": 3,
+    "prev": 1,
+    "days": 5
+   },
+   "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+    "rank": 4,
+    "prev": 5,
+    "days": 5
+   },
+   "thinkingmachines/Inkling-2-Mini": {
+    "rank": 5,
+    "prev": 7,
+    "days": 5
+   },
+   "mistralai/NemoChonk-Nano-95B-A7B-Preview": {
+    "rank": 6,
+    "prev": 6,
+    "days": 5
+   },
+   "openbmb/MiniCPM-o-5_5": {
+    "rank": 7,
+    "prev": 15,
+    "days": 2
+   },
+   "sand-ai/MAGI-2": {
+    "rank": 8,
+    "prev": 9,
+    "days": 3
+   },
+   "zai-org/GLM-5.4": {
+    "rank": 9,
+    "prev": 4,
+    "days": 5
+   },
+   "tencent/Hy4.1-flash": {
+    "rank": 10,
+    "prev": 8,
+    "days": 5
+   },
+   "neuphonic/neutts-mini-1": {
+    "rank": 11,
+    "prev": 10,
+    "days": 5
+   },
+   "inclusionAI/Ling-3.3-flash": {
+    "rank": 12,
+    "prev": 11,
+    "days": 5
+   },
+   "Lightricks/LTX-2.5": {
+    "rank": 13,
+    "prev": 12,
+    "days": 5
+   },
+   "MiniMaxAI/MiniMax-H3": {
+    "rank": 14,
+    "prev": 14,
+    "days": 5
+   },
+   "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF": {
+    "rank": 15,
+    "prev": 13,
+    "days": 5
+   },
+   "Qwen/Qwen3.8-27B": {
+    "rank": 16,
+    "prev": 16,
+    "days": 4
+   },
+   "nvidia/Nemotron-Labs-Cascade-3-30B-A3B": {
+    "rank": 17,
+    "prev": 17,
+    "days": 5
+   },
+   "black-forest-labs/flux-3-image-klein-comfy": {
+    "rank": 18,
+    "prev": 18,
+    "days": 5
+   },
+   "Sauers/daughter-eim1": {
+    "rank": 19,
+    "prev": 20,
+    "days": 5
+   },
+   "facebook/stem-fission": {
+    "rank": 20,
+    "prev": null,
+    "days": 1
+   },
+   "Qwen/Qwen-Image-2.1": {
+    "rank": 21,
+    "prev": null,
+    "days": 1
+   },
+   "meta-llama/Meta-Llama-3-8B-Instruct": {
+    "rank": 22,
+    "prev": 25,
+    "days": 2
+   },
+   "facebook/sam3": {
+    "rank": 23,
+    "prev": 23,
+    "days": 3
+   },
+   "facebook/sam-3d-body-dinov3": {
+    "rank": 24,
+    "prev": null,
+    "days": 1
+   },
+   "DataifyResearch/Minimax-h3_Singularity_V3": {
+    "rank": 25,
+    "prev": null,
+    "days": 1
+   }
+  }
+ },
+ "horizon_items": 79,
+ "warnings": [],
+ "features": [
+  "repo:cursor/plugins",
+  "repo:shinyobjectz/raea",
+  "model:openbmb/MiniCPM-o-5_5"
+ ]
+}
